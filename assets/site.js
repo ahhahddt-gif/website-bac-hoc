@@ -1,0 +1,60 @@
+{
+  const $ = (s, r = document) => r.querySelector(s);
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // menu on phones
+  const mb = $('#menu-btn'), nav = $('#nav');
+  if (mb && nav) {
+    mb.addEventListener('click', () => {
+      const open = nav.classList.toggle('open');
+      mb.setAttribute('aria-expanded', open);
+      mb.textContent = open ? 'Đóng ✕' : 'Menu ☰';
+    });
+  }
+
+  // video strip
+  const gal = $('#gal');
+  if (gal) {
+    const step = d => { const it = $('.vi', gal); gal.scrollBy({left: d * (it.offsetWidth + 16), behavior: calm ? 'auto' : 'smooth'}); };
+    $('#gprev').addEventListener('click', () => step(-1));
+    $('#gnext').addEventListener('click', () => step(1));
+    gal.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') step(-1); if (e.key === 'ArrowRight') step(1); });
+    gal.addEventListener('play', e => gal.querySelectorAll('video').forEach(v => { if (v !== e.target) v.pause(); }), true);
+  }
+
+  // documents viewer
+  const dv = $('#dv'), dl = $('#docs4');
+  if (dv && dl) {
+    dl.addEventListener('click', e => {
+      const b = e.target.closest('.doc'); if (!b) return;
+      $('b', dv).textContent = b.dataset.t;
+      $('.pages', dv).innerHTML = b.dataset.p.split(',').map(n => `<img src="docs/page${n}.jpg" alt="Trang ${n}">`).join('');
+      try { dv.showModal(); } catch (_) { dv.setAttribute('open', ''); }
+    });
+    const close = () => { if (dv.close) dv.close(); else dv.removeAttribute('open'); };
+    $('.x', dv).addEventListener('click', close);
+    dv.addEventListener('click', e => { if (e.target === dv) close(); });
+  }
+
+  // ingredient bars grow once in view
+  const mix = $('#mixbox');
+  if (mix) {
+    if (!('IntersectionObserver' in window)) mix.classList.add('on');
+    else {
+      const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { mix.classList.add('on'); io.disconnect(); } }), {threshold: .3});
+      io.observe(mix);
+    }
+  }
+
+  // post filters
+  const fl = $('#filters');
+  if (fl) {
+    const cards = document.querySelectorAll('#posts .card');
+    fl.addEventListener('click', e => {
+      const c = e.target.closest('.chip'); if (!c) return;
+      fl.querySelectorAll('.chip').forEach(x => x.setAttribute('aria-pressed', x === c));
+      const k = c.dataset.k;
+      cards.forEach(card => { card.hidden = k !== 'all' && card.dataset.k !== k; });
+    });
+  }
+}
