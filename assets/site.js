@@ -70,3 +70,38 @@
     });
   }
 }
+{
+  // order form -> Google Sheet (Apps Script web app)
+  const f = document.getElementById('dat-hang');
+  if (f) {
+    const q = f.querySelector('#f-qty'), tot = f.querySelector('#f-total'), err = f.querySelector('#f-err'), ok = f.querySelector('#f-ok');
+    const upd = () => { tot.textContent = q.selectedOptions[0].dataset.p + 'đ'; };
+    q.addEventListener('change', upd);
+    document.querySelectorAll('a[data-qty]').forEach(a => a.addEventListener('click', () => { q.value = a.dataset.qty; upd(); }));
+    const msg = el => ({name: 'Bà con vui lòng ghi họ tên.', phone: 'Số điện thoại chưa đúng, bà con kiểm tra lại giúp.', address: 'Bà con vui lòng ghi địa chỉ nhận hàng.'})[el.name];
+    f.addEventListener('submit', async e => {
+      e.preventDefault();
+      err.textContent = '';
+      f.querySelectorAll('[aria-invalid]').forEach(x => x.removeAttribute('aria-invalid'));
+      const E = n => f.elements[n];
+      const ph = E('phone').value.replace(/[^\d+]/g, '');
+      E('phone').setCustomValidity(/^(\+?84|0)\d{9,10}$/.test(ph) ? '' : 'x');
+      const bad = [E('name'), E('phone'), E('address')].find(x => !x.value.trim() || !x.checkValidity());
+      if (bad) { bad.setAttribute('aria-invalid', 'true'); err.textContent = msg(bad); bad.focus(); return; }
+      if (E('website').value) return;
+      const url = f.dataset.url;
+      if (!url) { err.innerHTML = 'Mục đặt hàng trên web đang được chuẩn bị. Bà con vui lòng gọi hoặc nhắn Zalo <a href="tel:0384176477">0384 176 477</a>.'; return; }
+      const btn = f.querySelector('button[type=submit]');
+      btn.disabled = true; btn.textContent = 'Đang gửi…';
+      const data = new URLSearchParams(new FormData(f));
+      data.set('phone', ph); data.set('total', tot.textContent); data.set('page', location.pathname);
+      try {
+        await fetch(url, {method: 'POST', mode: 'no-cors', body: data});
+        f.classList.add('sent'); ok.hidden = false; ok.focus();
+      } catch (_) {
+        err.innerHTML = 'Chưa gửi được, có thể do mạng yếu. Bà con thử lại, hoặc gọi <a href="tel:0384176477">0384 176 477</a>.';
+        btn.disabled = false; btn.textContent = 'Gửi đơn hàng';
+      }
+    });
+  }
+}

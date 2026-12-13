@@ -18,7 +18,7 @@
   <a class="brand" href="index.html"><img src="img/logo.jpg" alt="">Bác Học</a>
   <nav class="nav" id="nav" aria-label="Mục chính"><a href="index.html">Trang chủ</a><a href="gioi-thieu.html">Giới thiệu</a><a href="san-pham.html" aria-current=page>Sản phẩm</a><a href="bai-viet.html">Bài viết</a><a href="lien-he.html">Liên hệ</a></nav>
   <button class="fs-btn" id="fs-btn" type="button" aria-pressed="false" title="Phóng to chữ">A<span>+</span></button>
-  <a class="btn" href="tra-ngu-vi-thao.html#gia">Đặt hàng</a>
+  <a class="btn" href="tra-ngu-vi-thao.html#dat-hang">Đặt hàng</a>
   <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu ☰</button>
 </div></header>
 <main id="main">
@@ -40,12 +40,35 @@
     <h2>Chọn số hộp cho nhà mình.</h2>
     <p class="lead">Mỗi hộp 90 g, gồm 30 gói túi lọc, mỗi gói 3 g. Mua nhiều hộp, giá mỗi hộp nhẹ hơn.</p>
     <div class="pcards" style="margin-top:28px"><article class="card"><div class="cimg"><img src="img/box.jpg" alt="Hộp trà Ngũ Vị Thảo Bác Học" loading="lazy"></div><div class="tx"><h3>1 hộp</h3><p>30 gói, dùng thử</p>
-<div class="pr"><b>95.000đ</b><a class="btn" href="https://vn.shp.ee/r6TyfpME" target="_blank" rel="noopener" aria-label="Đặt 1 hộp trên Shopee">Đặt</a></div></div></article><article class="card"><div class="cimg"><img src="img/boxes.jpg" alt="Hộp trà Ngũ Vị Thảo Bác Học" loading="lazy"></div><div class="tx"><h3>2 hộp</h3><p>60 gói, cho hai người</p>
-<div class="pr"><b>175.000đ</b><a class="btn" href="https://vn.shp.ee/r6TyfpME" target="_blank" rel="noopener" aria-label="Đặt 2 hộp trên Shopee">Đặt</a></div></div></article><article class="card"><div class="cimg"><img src="img/hero.jpg" alt="Hộp trà Ngũ Vị Thảo Bác Học" loading="lazy"></div><div class="tx"><h3>3 hộp</h3><p>90 gói, cho cả nhà</p>
-<div class="pr"><b>239.000đ</b><a class="btn" href="https://vn.shp.ee/r6TyfpME" target="_blank" rel="noopener" aria-label="Đặt 3 hộp trên Shopee">Đặt</a></div></div></article></div>
+<div class="pr"><b>95.000đ</b><a class="btn" href="#dat-hang" data-qty="1" aria-label="Đặt 1 hộp">Đặt</a></div></div></article><article class="card"><div class="cimg"><img src="img/boxes.jpg" alt="Hộp trà Ngũ Vị Thảo Bác Học" loading="lazy"></div><div class="tx"><h3>2 hộp</h3><p>60 gói, cho hai người</p>
+<div class="pr"><b>175.000đ</b><a class="btn" href="#dat-hang" data-qty="2" aria-label="Đặt 2 hộp">Đặt</a></div></div></article><article class="card"><div class="cimg"><img src="img/hero.jpg" alt="Hộp trà Ngũ Vị Thảo Bác Học" loading="lazy"></div><div class="tx"><h3>3 hộp</h3><p>90 gói, cho cả nhà</p>
+<div class="pr"><b>239.000đ</b><a class="btn" href="#dat-hang" data-qty="3" aria-label="Đặt 3 hộp">Đặt</a></div></div></article></div>
+    <form class="order" id="dat-hang" data-url="" novalidate>
+  <h3>Đặt hàng ngay tại đây</h3>
+  <p class="fhint">Điền 3 ô dưới đây, Bác Học sẽ gọi lại xác nhận đơn. Miễn phí giao hàng.</p>
+  <label for="f-name">Họ và tên</label>
+  <input id="f-name" name="name" autocomplete="name" required maxlength="80">
+  <label for="f-phone">Số điện thoại</label>
+  <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required maxlength="15" placeholder="Ví dụ: 0912 345 678">
+  <label for="f-addr">Địa chỉ nhận hàng</label>
+  <textarea id="f-addr" name="address" rows="3" autocomplete="street-address" required maxlength="300" placeholder="Số nhà, đường, phường/xã, tỉnh/thành"></textarea>
+  <label for="f-qty">Số hộp</label>
+  <select id="f-qty" name="qty"><option value="1" data-p="95.000">1 hộp – 95.000đ</option><option value="2" data-p="175.000">2 hộp – 175.000đ</option><option value="3" data-p="239.000">3 hộp – 239.000đ</option><option value="4" data-p="319.000">4 hộp – 319.000đ</option><option value="5" data-p="399.000">5 hộp – 399.000đ</option><option value="6" data-p="478.000">6 hộp – 478.000đ</option><option value="7" data-p="559.000">7 hộp – 559.000đ</option><option value="8" data-p="639.000">8 hộp – 639.000đ</option><option value="9" data-p="717.000">9 hộp – 717.000đ</option><option value="10" data-p="799.000">10 hộp – 799.000đ</option></select>
+  <label for="f-note">Ghi chú <small>(không bắt buộc)</small></label>
+  <input id="f-note" name="note" maxlength="200" placeholder="Ví dụ: gọi trước khi giao">
+  <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <p class="total">Thành tiền: <b id="f-total">95.000đ</b> <span>Miễn phí giao hàng</span></p>
+  <p class="ferr" id="f-err" role="alert"></p>
+  <button class="btn" type="submit">Gửi đơn hàng</button>
+  <p class="fprivacy">Thông tin của bà con chỉ dùng để gọi xác nhận và giao hàng, không công khai.</p>
+  <div class="fok" id="f-ok" hidden tabindex="-1">
+    <b>Đã nhận đơn của bà con!</b>
+    <p>Bác Học sẽ gọi lại sớm để xác nhận. Cần gấp, bà con gọi <a href="tel:0384176477">0384 176 477</a>.</p>
+  </div>
+</form>
     <div class="split top-al" style="margin-top:48px">
       <div><h3>Bảng giá từ 1 đến 10 hộp</h3><ul class="plist"><li><span>1 hộp</span><b>95.000đ</b></li><li><span>2 hộp</span><b>175.000đ</b></li><li><span>3 hộp</span><b>239.000đ</b></li><li><span>4 hộp</span><b>319.000đ</b></li><li><span>5 hộp</span><b>399.000đ</b></li><li><span>6 hộp</span><b>478.000đ</b></li><li><span>7 hộp</span><b>559.000đ</b></li><li><span>8 hộp</span><b>639.000đ</b></li><li><span>9 hộp</span><b>717.000đ</b></li><li><span>10 hộp</span><b>799.000đ</b></li></ul></div>
-      <div><h3>Nơi đặt hàng</h3><div class="ways" style="margin-top:14px"><a class="way" href="https://vn.shp.ee/r6TyfpME" target="_blank" rel="noopener"><b>Shopee</b><span>Đặt hàng trên Shopee</span></a><a class="way" href="https://vt.tiktok.com/ZSG2L2Awg/?page=TikTokShop" target="_blank" rel="noopener"><b>TikTok Shop</b><span>Cửa hàng Bác Học trên TikTok</span></a><a class="way" href="https://zalo.me/0384176477" target="_blank" rel="noopener"><b>Zalo</b><span>Nhắn tin 0384 176 477</span></a></div>
+      <div><h3>Hoặc đặt trên sàn</h3><div class="ways" style="margin-top:14px"><a class="way" href="https://vn.shp.ee/r6TyfpME" target="_blank" rel="noopener"><b>Shopee</b><span>Đặt hàng trên Shopee</span></a><a class="way" href="https://vt.tiktok.com/ZSG2L2Awg/?page=TikTokShop" target="_blank" rel="noopener"><b>TikTok Shop</b><span>Cửa hàng Bác Học trên TikTok</span></a><a class="way" href="https://zalo.me/0384176477" target="_blank" rel="noopener"><b>Zalo</b><span>Nhắn tin 0384 176 477</span></a></div>
         <p style="margin-top:18px">Hoặc gọi <a href="tel:0384176477"><b>0384 176 477</b></a>.</p></div>
     </div>
   </div>

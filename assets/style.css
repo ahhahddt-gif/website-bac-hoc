@@ -278,3 +278,28 @@ summary::after{color:var(--moss2)}
 .note{font-size:18px}
 .dock{background:var(--paper);box-shadow:0 -10px 30px -20px rgba(0,0,0,.35);border-top:0}
 .dock .btn{min-height:58px}
+/* order form */
+.order{max-width:640px;margin:56px auto 0;padding:clamp(22px,4vw,40px);border-radius:32px;background:var(--paper);box-shadow:0 1px 0 var(--line),0 24px 48px -32px rgba(44,68,35,.5);scroll-margin-top:96px}
+.order h3{font-size:clamp(28px,3.4vw,36px);color:var(--moss)}
+.fhint{color:var(--soft);margin:8px 0 18px}
+.order label{display:block;font-weight:600;margin:18px 0 6px;font-size:20px}
+.order label small{font-weight:400;color:var(--soft);font-size:17px}
+.order input,.order textarea,.order select{width:100%;min-height:60px;padding:12px 18px;border:2px solid var(--line);border-radius:18px;background:#fff;color:var(--ink);font:inherit;font-size:20px}
+.order textarea{min-height:110px;resize:vertical}
+.order select{appearance:none;-webkit-appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232c4423' stroke-width='2.5'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") right 16px center/24px no-repeat;padding-right:52px}
+.order input:focus,.order textarea:focus,.order select:focus{outline:none;border-color:var(--moss2);box-shadow:0 0 0 4px var(--sage)}
+.order [aria-invalid=true]{border-color:#b3261e}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.total{margin:24px 0 6px;font-size:21px}
+.total b{font-size:30px;color:var(--copper);font-variant-numeric:tabular-nums}
+.total span{display:inline-block;margin-left:6px;padding:2px 12px;border-radius:999px;background:var(--sage);color:var(--moss);font-size:16px;font-weight:600;vertical-align:middle}
+.ferr{color:#b3261e;font-weight:600;min-height:0;margin:6px 0}
+.ferr:empty{display:none}
+.order button.btn{width:100%;margin-top:10px;min-height:64px;font-size:21px}
+.order button[disabled]{opacity:.7;cursor:progress}
+.fprivacy{margin:14px 0 0;font-size:17px;color:var(--soft);text-align:center}
+.fok{margin-top:18px;padding:20px 22px;border-radius:22px;background:var(--moss);color:var(--cream);animation:rise 500ms cubic-bezier(.23,1,.32,1) both}
+.fok b{display:block;font-family:"Lora",serif;font-size:26px;margin-bottom:4px}
+.fok p{margin:0;color:#e3dccb}
+.fok a{color:#fff}
+.order.sent>:not(.fok):not(h3){display:none}
