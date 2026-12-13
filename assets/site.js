@@ -58,3 +58,15 @@
     });
   }
 }
+{
+  // text size toggle for elders, remembered between visits
+  const b = document.getElementById('fs-btn'), r = document.documentElement;
+  if (b) {
+    b.setAttribute('aria-pressed', r.classList.contains('big'));
+    b.addEventListener('click', () => {
+      const on = r.classList.toggle('big');
+      b.setAttribute('aria-pressed', on);
+      try { localStorage.fs = on ? '1' : '0'; } catch (_) {}
+    });
+  }
+}
