@@ -100,7 +100,8 @@
         if (!(await res.json()).ok) throw new Error('not saved');
         f.classList.add('sent'); ok.hidden = false; ok.focus();
       } catch (_) {
-        err.innerHTML = 'Chưa gửi được, có thể do mạng yếu. Bà con thử lại, hoặc gọi <a href="tel:0384176477">0384 176 477</a>.';
+        const text = ['Đặt Trà Ngũ Vị Thảo Bác Học', `${q.value} hộp, ${tot.textContent}, miễn phí giao hàng`, 'Tên: ' + E('name').value.trim(), 'Điện thoại: ' + ph, 'Địa chỉ: ' + E('address').value.trim(), E('note').value.trim() && 'Ghi chú: ' + E('note').value.trim()].filter(Boolean).join('\n');
+        err.innerHTML = `Đơn chưa gửi được. Bà con <a href="sms:0384176477?&body=${encodeURIComponent(text)}">gửi đơn bằng tin nhắn</a>, đơn đã viết sẵn, hoặc gọi <a href="tel:0384176477">0384 176 477</a>.`;
         btn.disabled = false; btn.textContent = 'Gửi đơn hàng';
       }
     });

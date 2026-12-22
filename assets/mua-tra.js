@@ -1,6 +1,7 @@
 {
   const $ = s => document.querySelector(s);
   const PRICES = [95000, 175000, 239000, 319000, 399000, 478000, 559000, 639000, 717000, 799000];
+  const PHONE = '0384176477';
   const vnd = n => n.toLocaleString('de-DE') + 'đ';
 
   // nút phóng to chữ, dùng chung lựa chọn với website
@@ -76,6 +77,7 @@
 
   const valid = () => {
     $('#e-send').textContent = '';
+    $('#backup').hidden = true;
     const bad = Object.keys(checks).filter(n => !check(n));
     if (bad.length) { E(bad[0]).focus(); return false; }
     return !E('website').value;
@@ -90,15 +92,38 @@
     try {
       // Apps Script ghi đơn vào Google Sheet rồi trả về {ok: true}; chỉ báo đã nhận khi có câu trả lời đó
       const res = await fetch(f.dataset.url, {method: 'POST', body: data});
-      if (!(await res.json()).ok) throw new Error('not saved');
+      const reply = await res.json();
+      if (!reply.ok) throw Object.assign(new Error('not saved'), {code: 2});
       $('#done-tip').textContent = `${n} hộp, ${sum}, miễn phí giao. Tôi sẽ gọi số ${cleanPhone()} để xác nhận rồi gửi trà đi. Nhận trà rồi bà con mới trả tiền.`;
       $('#fields').hidden = true; $('#done').hidden = false;
       $('#done').focus({preventScroll: true});
       f.scrollIntoView({block: 'start'});
-    } catch (_) {
-      $('#e-send').textContent = 'Đơn chưa gửi được, có thể do mạng yếu. Bà con bấm lại, hoặc gọi 0384 176 477.';
+    } catch (err) {
+      // mã 1: không đọc được trả lời của nơi nhận đơn; mã 2: nơi nhận trả lời là chưa ghi được
+      $('#e-send').textContent = `Đơn chưa gửi được (mã ${err.code === 2 ? 2 : 1}). Bà con gửi đơn cho tôi bằng một trong hai nút dưới đây, đơn đã viết sẵn.`;
+      $('#b-sms').href = `sms:${PHONE}?&body=${encodeURIComponent(orderText())}`;
+      $('#b-tip').textContent = 'Hoặc gọi 0384 176 477, tôi ghi đơn giúp.';
+      $('#backup').hidden = false;
     }
     btn.disabled = false; label();
+  });
+
+  // gửi đơn không được thì khách gửi đơn viết sẵn qua tin nhắn hoặc Zalo
+  const orderText = () => [
+    'Đặt Trà Ngũ Vị Thảo Bác Học',
+    `${qty()} hộp, ${vnd(price(qty()))}, miễn phí giao hàng`,
+    'Tên: ' + E('name').value.trim(),
+    'Điện thoại: ' + cleanPhone(),
+    'Địa chỉ: ' + E('address').value.trim()
+  ].join('\n');
+  $('#b-zalo').addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(orderText());
+      $('#b-tip').textContent = 'Đã chép đơn. Trong Zalo, bà con nhấn giữ ô nhắn tin, chọn Dán, rồi bấm Gửi.';
+      location.href = 'https://zalo.me/' + PHONE;
+    } catch (_) {
+      $('#b-tip').textContent = 'Máy chưa cho chép đơn. Bà con bấm nút tin nhắn ở trên, hoặc gọi 0384 176 477.';
+    }
   });
 
   // xem giấy tờ
