@@ -16,28 +16,46 @@
   // chọn số hộp; ?hop=1 trên link quảng cáo sẽ chọn sẵn 1 hộp, không ghi thì gợi ý 3 hộp
   // Mỗi ngày uống 2-3 gói nên một hộp 30 gói dùng 10-15 ngày.
   const MAIN = [1, 3, 6];
+  const WHO = {1: 'Uống thử', 3: 'Đủ uống cả tháng', 6: 'Nhà đông, biếu cha mẹ'};
   const want = parseInt(new URLSearchParams(location.search).get('hop'), 10);
   const start = want >= 1 && want <= PRICES.length ? want : 3;
   const price = n => PRICES[n - 1];
   const less = n => n * price(1) - price(n);
   const radio = n => `<input type="radio" name="qty" value="${n}"${n === start ? ' checked' : ''}>`;
   $('#packs').innerHTML = MAIN.map(n =>
-    `<label>${radio(n)}<img src="img/mua-tra/${n}-hop.webp" alt="" width="640" height="540"><span class="n">${n} hộp</span><b>${vnd(price(n))}</b><span class="d">Uống ${n * 10}–${n * 15} ngày</span>${less(n) ? `<span class="l">Bớt ${vnd(less(n))}</span>` : ''}</label>`).join('');
+    `<label>${radio(n)}<img src="img/mua-tra/${n}-hop.webp" alt="" width="640" height="540"><span class="n">${n} hộp <small>${WHO[n]}</small></span><b>${vnd(price(n))}</b><span class="d">Uống ${n * 10}–${n * 15} ngày, ${n < 3 ? 'gần 3.200đ' : 'chưa tới 2.700đ'} một gói</span>${less(n) ? `<span class="l">Bớt ${vnd(less(n))}</span>` : ''}</label>`).join('');
   $('#qty').innerHTML = PRICES.map((p, i) => i + 1).filter(n => !MAIN.includes(n)).map(n =>
     `<label>${radio(n)}<span>${n} hộp</span><b>${vnd(price(n))}</b></label>`).join('');
   const f = $('#order'), E = n => f.elements[n];
   const qty = () => +E('qty').value;
+  // Máy có màn cảm ứng thì gửi bằng tin nhắn, máy tính thì gửi qua Zalo.
+  const phone = matchMedia('(pointer:coarse)').matches;
+  const label = () => {
+    const n = qty(), auto = !!f.dataset.url;
+    f.querySelector('[type=submit]').textContent = auto ? `Đặt ${n} hộp` : `Đặt ${n} hộp qua ${phone ? 'tin nhắn' : 'Zalo'}`;
+    $('#go-zalo').hidden = auto || !phone;
+    $('#how').hidden = auto;
+    $('#how').textContent = `Bấm nút là đơn được viết sẵn. ${phone ? 'Tin nhắn mở ra, bà con chỉ cần bấm Gửi.' : 'Zalo mở ra, bà con dán đơn vào rồi bấm Gửi.'}`;
+    $('#dock-go').textContent = `Đặt ${n} hộp, ${vnd(price(n))}`;
+  };
   const upd = () => {
     const n = qty();
     $('#t-qty').textContent = n + ' hộp';
     $('#t-sum').textContent = vnd(price(n));
     if (!MAIN.includes(n)) $('#more').open = true;
-    $('#nudge').hidden = n >= 3;
-    if (n < 3) $('#nudge').textContent = `Thêm ${vnd(price(3) - price(n))} là được 3 hộp. Bấm để đổi sang 3 hộp`;
+    const up = n < 3 ? 3 : 6;
+    $('#nudge').hidden = n >= 6;
+    if (n < 6) {
+      $('#nudge').dataset.to = up;
+      $('#nudge').textContent = up === 3
+        ? `Thêm ${vnd(price(3) - price(n))} là được 3 hộp, bớt ${vnd(less(3))}. Bấm để đổi sang 3 hộp`
+        : `Muốn biếu thêm cha mẹ? Thêm ${vnd(price(6) - price(n))} là được 6 hộp. Bấm để đổi sang 6 hộp`;
+    }
+    label();
   };
   const pick = n => { E('qty').value = n; upd(); };
   f.querySelector('.qty').addEventListener('change', upd);
-  $('#nudge').addEventListener('click', () => { pick(3); $('.total').scrollIntoView({block: 'center'}); });
+  $('#nudge').addEventListener('click', () => { pick(+$('#nudge').dataset.to); });
   document.querySelectorAll('a[data-qty]').forEach(a => a.addEventListener('click', () => pick(+a.dataset.qty)));
   upd();
 
@@ -60,6 +78,12 @@
   };
   Object.keys(checks).forEach(n => E(n).addEventListener('input', () => { if (E(n).hasAttribute('aria-invalid')) check(n); }));
 
+  // giữ lại chữ đã điền nếu khách lỡ tải lại trang; đóng trang là mất
+  Object.keys(checks).forEach(n => {
+    try { E(n).value = E(n).value || sessionStorage['don-' + n] || ''; } catch (_) {}
+    E(n).addEventListener('input', () => { try { sessionStorage['don-' + n] = E(n).value; } catch (_) {} });
+  });
+
   const orderText = () => [
     'Đặt Trà Ngũ Vị Thảo Bác Học',
     `${qty()} hộp, ${vnd(PRICES[qty() - 1])}, miễn phí giao hàng`,
@@ -68,23 +92,32 @@
     'Địa chỉ: ' + E('address').value.trim()
   ].join('\n');
 
-  f.addEventListener('submit', async e => {
-    e.preventDefault();
+  const valid = () => {
     $('#e-send').textContent = '';
     const bad = Object.keys(checks).filter(n => !check(n));
-    if (bad.length) { E(bad[0]).focus(); return; }
-    if (E('website').value) return;
+    if (bad.length) { E(bad[0]).focus(); return false; }
+    return !E('website').value;
+  };
+  // soạn đơn rồi mở luôn tin nhắn hoặc Zalo; màn hình sau để khách mở lại nếu máy không tự mở
+  const handOff = zalo => {
+    const t = orderText();
+    $('#msg').textContent = t;
+    $('#sms').href = `sms:${PHONE}?&body=${encodeURIComponent(t)}`;
+    $('#zalo-tip').textContent = '';
+    $('#send-tip').textContent = zalo
+      ? 'Đơn chưa gửi đi đâu nhé. Bà con mở Zalo, dán đơn dưới đây vào ô nhắn tin rồi bấm Gửi.'
+      : 'Đơn chưa gửi đi đâu nhé. Bà con bấm Gửi trong tin nhắn vừa mở ra. Nếu máy không tự mở, bấm nút dưới đây.';
+    show('send');
+    if (zalo) openZalo(); else location.href = $('#sms').href;
+  };
+
+  f.addEventListener('submit', async e => {
+    e.preventDefault();
+    if (!valid()) return;
 
     // Có link Google Sheet (data-url) thì đơn tự gửi. Chưa có thì khách gửi đơn soạn sẵn qua tin nhắn hoặc Zalo.
     const url = f.dataset.url;
-    if (!url) {
-      const t = orderText();
-      $('#msg').textContent = t;
-      $('#sms').href = `sms:${PHONE}?&body=${encodeURIComponent(t)}`;
-      $('#zalo-tip').textContent = '';
-      show('send');
-      return;
-    }
+    if (!url) { handOff(!phone); return; }
     const btn = f.querySelector('[type=submit]');
     btn.disabled = true; btn.textContent = 'Đang gửi…';
     const data = new URLSearchParams(new FormData(f));
@@ -95,17 +128,19 @@
     } catch (_) {
       $('#e-send').textContent = 'Chưa gửi được, có thể do mạng yếu. Bà con bấm lại, hoặc gọi 0384 176 477.';
     }
-    btn.disabled = false; btn.textContent = 'Đặt trà';
+    btn.disabled = false; label();
   });
 
-  $('#zalo').addEventListener('click', async () => {
+  const openZalo = async () => {
     let ok = true;
     try { await navigator.clipboard.writeText($('#msg').textContent); } catch (_) { ok = false; }
     $('#zalo-tip').textContent = ok
       ? 'Đã chép đơn.'
       : 'Máy chưa cho chép tự động. Bà con nhấn giữ phần đơn ở trên để chép, rồi dán vào Zalo.';
     if (ok) location.href = 'https://zalo.me/' + PHONE;
-  });
+  };
+  $('#zalo').addEventListener('click', openZalo);
+  $('#go-zalo').addEventListener('click', () => { if (valid()) handOff(true); });
   $('#edit').addEventListener('click', () => show('fields'));
 
   // xem giấy tờ
