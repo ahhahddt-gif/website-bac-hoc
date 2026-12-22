@@ -16,40 +16,43 @@
   // chọn số hộp; ?hop=1 trên link quảng cáo sẽ chọn sẵn 1 hộp, không ghi thì gợi ý 3 hộp
   // Mỗi ngày uống 2-3 gói nên một hộp 30 gói dùng 10-15 ngày.
   const MAIN = [1, 3, 6];
-  const WHO = {1: 'Uống thử', 3: 'Đủ uống cả tháng', 6: 'Nhà đông, biếu cha mẹ'};
+  const WHO = {1: 'Uống thử cho biết', 3: 'Đủ uống cả tháng', 6: 'Cả nhà cùng uống'};
   const want = parseInt(new URLSearchParams(location.search).get('hop'), 10);
   const start = want >= 1 && want <= PRICES.length ? want : 3;
   const price = n => PRICES[n - 1];
   const less = n => n * price(1) - price(n);
   const radio = n => `<input type="radio" name="qty" value="${n}"${n === start ? ' checked' : ''}>`;
   $('#packs').innerHTML = MAIN.map(n =>
-    `<label>${radio(n)}<img src="img/mua-tra/${n}-hop.webp" alt="" width="640" height="540"><span class="n">${n} hộp <small>${WHO[n]}</small></span><b>${vnd(price(n))}</b><span class="d">Uống ${n * 10}–${n * 15} ngày, ${n < 3 ? 'gần 3.200đ' : 'chưa tới 2.700đ'} một gói</span>${less(n) ? `<span class="l">Bớt ${vnd(less(n))}</span>` : ''}</label>`).join('');
+    `<label>${radio(n)}<img src="img/mua-tra/${n}-hop.webp" alt="" width="640" height="540"><span class="n">${n} hộp <small>${WHO[n]}</small></span><span class="p"><b>${vnd(price(n))}</b>${less(n) ? ` <s>${vnd(n * price(1))}</s>` : ''}</span><span class="d">Uống ${n * 10}–${n * 15} ngày</span>${less(n) ? `<span class="l">Tiết kiệm ${vnd(less(n))}</span>` : ''}</label>`).join('');
   $('#qty').innerHTML = PRICES.map((p, i) => i + 1).filter(n => !MAIN.includes(n)).map(n =>
-    `<label>${radio(n)}<span>${n} hộp</span><b>${vnd(price(n))}</b></label>`).join('');
+    `<label>${radio(n)}<span>${n} hộp</span><b>${vnd(price(n))}</b><em>Tiết kiệm ${vnd(less(n))}</em></label>`).join('');
   const f = $('#order'), E = n => f.elements[n];
   const qty = () => +E('qty').value;
   // Máy có màn cảm ứng thì gửi bằng tin nhắn, máy tính thì gửi qua Zalo.
   const phone = matchMedia('(pointer:coarse)').matches;
+  // data-key: khóa Web3Forms, đơn về email. data-url: Apps Script, đơn về Google Sheet. Có một trong hai là mua thẳng trên trang.
+  const direct = () => !!(f.dataset.key || f.dataset.url);
   const label = () => {
-    const n = qty(), auto = !!f.dataset.url;
-    f.querySelector('[type=submit]').textContent = auto ? `Đặt ${n} hộp` : `Đặt ${n} hộp qua ${phone ? 'tin nhắn' : 'Zalo'}`;
+    const n = qty(), auto = direct();
+    f.querySelector('[type=submit]').textContent = auto ? `Mua ngay ${n} hộp, ${vnd(price(n))}` : `Mua ${n} hộp qua ${phone ? 'tin nhắn' : 'Zalo'}`;
     $('#go-zalo').hidden = auto || !phone;
     $('#how').hidden = auto;
     $('#how').textContent = `Bấm nút là đơn được viết sẵn. ${phone ? 'Tin nhắn mở ra, bà con chỉ cần bấm Gửi.' : 'Zalo mở ra, bà con dán đơn vào rồi bấm Gửi.'}`;
-    $('#dock-go').textContent = `Đặt ${n} hộp, ${vnd(price(n))}`;
+    $('#dock-go').textContent = `Mua ${n} hộp, ${vnd(price(n))}`;
   };
   const upd = () => {
     const n = qty();
     $('#t-qty').textContent = n + ' hộp';
     $('#t-sum').textContent = vnd(price(n));
+    $('#t-full').textContent = vnd(n * price(1));
+    $('#t-less').textContent = vnd(less(n));
+    $('#b-full').hidden = $('#b-less').hidden = !less(n);
     if (!MAIN.includes(n)) $('#more').open = true;
     const up = n < 3 ? 3 : 6;
     $('#nudge').hidden = n >= 6;
     if (n < 6) {
       $('#nudge').dataset.to = up;
-      $('#nudge').textContent = up === 3
-        ? `Thêm ${vnd(price(3) - price(n))} là được 3 hộp, bớt ${vnd(less(3))}. Bấm để đổi sang 3 hộp`
-        : `Muốn biếu thêm cha mẹ? Thêm ${vnd(price(6) - price(n))} là được 6 hộp. Bấm để đổi sang 6 hộp`;
+      $('#nudge').textContent = `Thêm ${vnd(price(up) - price(n))} là có ${up} hộp, tiết kiệm ${vnd(less(up))}. Bấm để đổi sang ${up} hộp`;
     }
     label();
   };
@@ -115,18 +118,32 @@
     e.preventDefault();
     if (!valid()) return;
 
-    // Có link Google Sheet (data-url) thì đơn tự gửi. Chưa có thì khách gửi đơn soạn sẵn qua tin nhắn hoặc Zalo.
-    const url = f.dataset.url;
-    if (!url) { handOff(!phone); return; }
-    const btn = f.querySelector('[type=submit]');
-    btn.disabled = true; btn.textContent = 'Đang gửi…';
-    const data = new URLSearchParams(new FormData(f));
-    data.set('phone', cleanPhone()); data.set('total', vnd(PRICES[qty() - 1])); data.set('page', location.pathname);
+    // Chưa có nơi nhận đơn thì khách gửi đơn soạn sẵn qua tin nhắn hoặc Zalo.
+    if (!direct()) { handOff(!phone); return; }
+    const btn = f.querySelector('[type=submit]'), n = qty(), sum = vnd(price(n));
+    btn.disabled = true; btn.textContent = 'Đang gửi đơn…';
     try {
-      await fetch(url, {method: 'POST', mode: 'no-cors', body: data});
+      if (f.dataset.key) {
+        const res = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json', Accept: 'application/json'},
+          body: JSON.stringify({
+            access_key: f.dataset.key, from_name: 'Trang mua trà Bác Học',
+            subject: `Đơn mới: ${n} hộp, ${sum}, ${E('name').value.trim()}`,
+            'Số hộp': n, 'Thu khi giao': sum, 'Họ tên': E('name').value.trim(),
+            'Điện thoại': cleanPhone(), 'Địa chỉ': E('address').value.trim()
+          })
+        });
+        if (!res.ok) throw new Error(res.status);
+      } else {
+        const data = new URLSearchParams(new FormData(f));
+        data.set('phone', cleanPhone()); data.set('total', sum); data.set('page', location.pathname);
+        await fetch(f.dataset.url, {method: 'POST', mode: 'no-cors', body: data});
+      }
+      $('#done-tip').textContent = `${n} hộp, ${sum}, miễn phí giao. Tôi sẽ gọi số ${cleanPhone()} để xác nhận rồi gửi trà đi. Nhận trà rồi bà con mới trả tiền.`;
       show('done');
     } catch (_) {
-      $('#e-send').textContent = 'Chưa gửi được, có thể do mạng yếu. Bà con bấm lại, hoặc gọi 0384 176 477.';
+      $('#e-send').textContent = 'Đơn chưa gửi được, có thể do mạng yếu. Bà con bấm lại, hoặc gọi 0384 176 477.';
     }
     btn.disabled = false; label();
   });
