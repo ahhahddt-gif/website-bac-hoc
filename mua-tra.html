@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/mua-tra.css?v=10">
+<link rel="stylesheet" href="assets/mua-tra.css?v=11">
 <script>try{if(localStorage.fs==="1")document.documentElement.classList.add("big")}catch(e){}</script>
 </head>
 <body>
@@ -38,7 +38,7 @@
     <img class="hero-pic" src="img/mua-tra/hop-va-la.jpg" alt="Hộp Trà Ngũ Vị Thảo Bác Học trên mẹt tre bày năm loại lá và rễ cây, phía sau là tách trà" width="1254" height="1254" fetchpriority="high">
     <div class="hero-tx">
       <p class="sold">Hơn 2.000 hộp đã bán</p>
-      <a class="btn" href="#dat-hang" data-qty="3">Đặt trà ngay</a>
+      <a class="btn" href="#dat-hang" data-qty="3">Mua trà ngay</a>
       <p class="cod">Miễn phí giao, nhận hàng mới trả tiền</p>
       <p class="lead">Ưng bất bạc, xáo tam phân, bồ công anh, cỏ mực, lá tre gai. Mỗi ngày nấu 2 đến 3 gói là có cả ấm trà cho cả nhà.</p>
       <p class="see"><a href="#cong-dung">Xem công dụng từng vị</a></p>
@@ -48,8 +48,9 @@
 
 <section class="buy" id="dat-hang">
   <div class="in panel">
-    <h2>Lấy 3 hộp, uống đủ cả tháng, bớt 46.000đ</h2>
-    <form id="order" data-url="" novalidate>
+    <h2>Mua 3 hộp, tiết kiệm 46.000đ</h2>
+    <p class="lead">Chọn số hộp, ghi địa chỉ, trà tới tận nhà. Cầm hộp trà trên tay rồi mới trả tiền.</p>
+    <form id="order" data-key="" data-url="" novalidate>
       <div id="fields">
         <fieldset class="qty">
           <legend class="vh">Số hộp</legend>
@@ -57,8 +58,14 @@
           <details class="more" id="more"><summary>Chọn số hộp khác</summary><div class="grid" id="qty"></div></details>
         </fieldset>
         <div class="who" id="nguoi-nhan">
-          <p class="total" aria-live="polite"><span id="t-qty">3 hộp</span> <b id="t-sum">239.000đ</b></p>
+          <div class="bill" aria-live="polite">
+            <p id="b-full"><span>Giá mua lẻ</span> <s id="t-full">285.000đ</s></p>
+            <p id="b-less" class="b-less"><span>Bà con tiết kiệm</span> <b id="t-less">46.000đ</b></p>
+            <p><span>Phí giao hàng</span> <b>Miễn phí</b></p>
+            <p class="total"><span id="t-qty">3 hộp</span> <b id="t-sum">239.000đ</b></p>
+          </div>
           <button class="nudge" id="nudge" type="button" hidden></button>
+          <h3>Giao trà cho ai?</h3>
           <label for="f-name">Họ và tên</label>
           <input id="f-name" name="name" autocomplete="name" required maxlength="80" aria-describedby="e-name">
           <p class="err" id="e-name"></p>
@@ -69,11 +76,11 @@
           <textarea id="f-addr" name="address" rows="2" autocomplete="street-address" required maxlength="300" placeholder="Số nhà, đường, phường/xã, tỉnh/thành" aria-describedby="e-address"></textarea>
           <p class="err" id="e-address"></p>
           <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-          <button class="btn" type="submit">Đặt trà</button>
-          <button class="btn alt" id="go-zalo" type="button">Đặt qua Zalo</button>
+          <button class="btn" type="submit">Mua ngay</button>
+          <button class="btn alt" id="go-zalo" type="button">Mua qua Zalo</button>
           <p class="err" id="e-send" role="alert"></p>
           <p class="small" id="how"></p>
-          <p class="small"><b>Nhận hàng mới trả tiền, miễn phí giao.</b> Đà Nẵng 1 ngày, tỉnh khác 3 đến 4 ngày.</p>
+          <p class="small"><b>Chưa phải trả đồng nào lúc này.</b> Đà Nẵng 1 ngày có trà, tỉnh khác 3 đến 4 ngày.</p>
           <p class="small">Thông tin chỉ dùng để gọi xác nhận và giao hàng.</p>
         </div>
       </div>
@@ -88,8 +95,9 @@
         <button class="plain" id="edit" type="button">Sửa lại đơn</button>
       </div>
       <div class="send" id="done" hidden tabindex="-1">
-        <h3>Đã gửi đơn</h3>
-        <p>Bác Học sẽ gọi lại để xác nhận. Cần gấp, bà con gọi <a href="tel:0384176477">0384 176 477</a>.</p>
+        <h3>Đã nhận đơn, cảm ơn bà con!</h3>
+        <p id="done-tip"></p>
+        <p>Cần gấp, bà con gọi <a href="tel:0384176477">0384 176 477</a>.</p>
       </div>
     </form>
     <p class="other">Không quen điền thì bà con gọi <a href="tel:0384176477">0384 176 477</a> hoặc <a href="https://zalo.me/0384176477" target="_blank" rel="noopener">nhắn Zalo</a>. Trà cũng có bán trên <a href="https://vn.shp.ee/r6TyfpME" target="_blank" rel="noopener">Shopee</a> và <a href="https://vt.tiktok.com/ZSG2L2Awg/?page=TikTokShop" target="_blank" rel="noopener">TikTok Shop</a>, giá theo từng sàn.</p>
@@ -151,7 +159,7 @@
       </li>
     </ul>
     <p class="src"><b>Bà con lưu ý:</b> phần trên là kinh nghiệm dân gian và tài liệu y học cổ truyền nói về từng loại cây, để tham khảo, không phải công dụng của sản phẩm trà. Trà không thay thế thuốc. Người đang uống thuốc, mang thai hoặc cho con bú thì hỏi bác sĩ trước khi uống.</p>
-    <p class="mid"><a class="btn" href="#dat-hang" data-qty="3">Đặt trà ngay</a></p>
+    <p class="mid"><a class="btn" href="#dat-hang" data-qty="3">Mua trà ngay</a></p>
   </div>
 </section>
 
@@ -208,7 +216,7 @@
       <h2>Mua biếu cha mẹ, trà giao tận nhà ông bà</h2>
       <p>Một món quà ông bà dùng được mỗi ngày. Lấy 3 hộp thì uống được 30 đến 45 ngày.</p>
       <p>Bà con điền tên, số điện thoại và địa chỉ của ông bà vào đơn. Người nhận trả tiền lúc lấy hàng, nên nhớ gọi về dặn trước.</p>
-      <a class="btn" href="#nguoi-nhan" data-qty="3">Gửi 3 hộp, 239.000đ</a>
+      <a class="btn" href="#nguoi-nhan" data-qty="3">Mua biếu 3 hộp, 239.000đ</a>
     </div>
     <img src="img/mua-tra/3-hop.webp" alt="Ba hộp Trà Ngũ Vị Thảo Bác Học" width="640" height="540" loading="lazy">
   </div>
@@ -245,7 +253,7 @@
   <div class="in">
     <h2>Đặt hôm nay, vài ngày nữa có trà uống</h2>
     <p class="lead">Đà Nẵng giao 1 ngày, tỉnh khác 3 đến 4 ngày. Miễn phí giao, nhận hàng mới trả tiền.</p>
-    <a class="btn" href="#nguoi-nhan" data-qty="3">Đặt 3 hộp, 239.000đ</a>
+    <a class="btn" href="#nguoi-nhan" data-qty="3">Mua 3 hộp, 239.000đ</a>
     <a class="try" href="#nguoi-nhan" data-qty="1">Uống thử 1 hộp, 95.000đ</a>
   </div>
 </section>
@@ -259,8 +267,8 @@
   </div>
 </footer>
 
-<div class="dock" id="dock"><a class="btn alt" href="tel:0384176477">Gọi điện</a><a class="btn" id="dock-go" href="#dat-hang">Đặt trà</a></div>
+<div class="dock" id="dock"><a class="btn alt" href="tel:0384176477">Gọi điện</a><a class="btn" id="dock-go" href="#dat-hang">Mua trà</a></div>
 <dialog id="dv" aria-label="Bản chụp giấy tờ"><div class="bar"><b></b><button type="button">Đóng</button></div><div class="pages"></div></dialog>
-<script src="assets/mua-tra.js?v=10"></script>
+<script src="assets/mua-tra.js?v=11"></script>
 </body>
 </html>
