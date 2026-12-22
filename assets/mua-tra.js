@@ -13,15 +13,32 @@
     try { localStorage.fs = on ? '1' : '0'; } catch (_) {}
   });
 
-  // chọn số hộp; ?hop=3 trên link quảng cáo sẽ chọn sẵn 3 hộp
+  // chọn số hộp; ?hop=1 trên link quảng cáo sẽ chọn sẵn 1 hộp, không ghi thì gợi ý 3 hộp
+  // Mỗi ngày uống 2-3 gói nên một hộp 30 gói dùng 10-15 ngày.
+  const MAIN = [1, 3, 6];
   const want = parseInt(new URLSearchParams(location.search).get('hop'), 10);
-  const start = want >= 1 && want <= PRICES.length ? want : 1;
-  $('#qty').innerHTML = PRICES.map((p, i) =>
-    `<label><input type="radio" name="qty" value="${i + 1}"${i + 1 === start ? ' checked' : ''}><span>${i + 1} hộp</span><b>${vnd(p)}</b></label>`).join('');
+  const start = want >= 1 && want <= PRICES.length ? want : 3;
+  const price = n => PRICES[n - 1];
+  const less = n => n * price(1) - price(n);
+  const radio = n => `<input type="radio" name="qty" value="${n}"${n === start ? ' checked' : ''}>`;
+  $('#packs').innerHTML = MAIN.map(n =>
+    `<label>${radio(n)}<span class="n">${n} hộp</span><b>${vnd(price(n))}</b><span class="d">Uống ${n * 10}–${n * 15} ngày</span>${less(n) ? `<span class="l">Bớt ${vnd(less(n))}</span>` : ''}</label>`).join('');
+  $('#qty').innerHTML = PRICES.map((p, i) => i + 1).filter(n => !MAIN.includes(n)).map(n =>
+    `<label>${radio(n)}<span>${n} hộp</span><b>${vnd(price(n))}</b></label>`).join('');
   const f = $('#order'), E = n => f.elements[n];
   const qty = () => +E('qty').value;
-  const upd = () => { $('#t-qty').textContent = qty() + ' hộp'; $('#t-sum').textContent = vnd(PRICES[qty() - 1]); };
-  $('#qty').addEventListener('change', upd);
+  const upd = () => {
+    const n = qty();
+    $('#t-qty').textContent = n + ' hộp';
+    $('#t-sum').textContent = vnd(price(n));
+    if (!MAIN.includes(n)) $('#more').open = true;
+    $('#nudge').hidden = n >= 3;
+    if (n < 3) $('#nudge').textContent = `Thêm ${vnd(price(3) - price(n))} là được 3 hộp. Bấm để đổi sang 3 hộp`;
+  };
+  const pick = n => { E('qty').value = n; upd(); };
+  f.querySelector('.qty').addEventListener('change', upd);
+  $('#nudge').addEventListener('click', () => { pick(3); $('.total').scrollIntoView({block: 'center'}); });
+  document.querySelectorAll('a[data-qty]').forEach(a => a.addEventListener('click', () => pick(+a.dataset.qty)));
   upd();
 
   const show = id => {
@@ -48,9 +65,8 @@
     `${qty()} hộp, ${vnd(PRICES[qty() - 1])}, miễn phí giao hàng`,
     'Tên: ' + E('name').value.trim(),
     'Điện thoại: ' + cleanPhone(),
-    'Địa chỉ: ' + E('address').value.trim(),
-    E('note').value.trim() && 'Ghi chú: ' + E('note').value.trim()
-  ].filter(Boolean).join('\n');
+    'Địa chỉ: ' + E('address').value.trim()
+  ].join('\n');
 
   f.addEventListener('submit', async e => {
     e.preventDefault();
