@@ -189,11 +189,9 @@ html.big .packs b{font-size:25px}
 @media(max-width:859px){html.big .btn{padding-inline:16px}html.big .hero h1 img{max-width:100%}html.big .qty label,html.big .who{min-width:0}}
 @media(max-width:379px){html.big .packs img{display:none}html.big .packs label{grid-template-columns:1fr;min-height:100px}html.big .packs label>:not(input){grid-column:1}}
 
-/* câu chuyển, gợi ý số hộp, quà cho cha mẹ */
+/* câu chuyển, quà cho cha mẹ */
 .turn{margin:36px auto 18px;max-width:24em;text-align:center;font-size:clamp(23px,2.4vw,30px);line-height:1.4;font-weight:700;color:var(--g)}
 .mid{margin:0;text-align:center}
-.guide{display:grid;gap:10px;margin:14px 0 24px;font-size:20px}
-.guide b{color:var(--g)}
 .gift{background:var(--mint)}
 .gift p{font-size:21px}
 .gift .btn{margin-top:8px}
@@ -218,3 +216,15 @@ html.big .packs b{font-size:25px}
 .h-use{grid-column:1/-1;margin:12px 0 0;font-size:18px;font-weight:700}
 .h-use+ul{margin-top:2px}
 @media(max-width:859px){.herbs>li{grid-template-columns:76px 1fr auto}.herbs img{width:76px;height:76px}.herbs h3{font-size:23px}}
+.part{grid-column:1/-1;margin:10px 0 0;font-size:18px}
+
+/* đặt nhanh */
+.o-alt{display:flex;flex-wrap:wrap;justify-content:center;gap:0 26px}
+.o-alt a{display:inline-flex;align-items:center;min-height:48px;font-weight:700}
+@media(min-width:860px){.o-alt{grid-column:1/-1;justify-content:flex-end;margin-top:-14px!important}}
+.packs .n small{font-size:18px;font-weight:600;color:var(--ink)}
+.packs .d{font-size:18px}
+.who{scroll-margin-top:14px}
+.who .total{margin-top:0}
+.who .btn.alt{margin-top:14px}
+.who .btn[hidden],.small[hidden]{display:none}
