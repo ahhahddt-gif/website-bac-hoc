@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/mua-tra.css?v=9">
+<link rel="stylesheet" href="assets/mua-tra.css?v=10">
 <script>try{if(localStorage.fs==="1")document.documentElement.classList.add("big")}catch(e){}</script>
 </head>
 <body>
@@ -46,12 +46,66 @@
   </div>
 </section>
 
-<section class="offer" aria-label="Giá bán">
-  <div class="offer-in">
-    <p class="o-main"><span>3 hộp, uống 30 đến 45 ngày</span><b>239.000đ</b> <s>285.000đ</s></p>
-    <ul><li>Bớt 46.000đ, mỗi gói chưa tới 2.700đ</li><li>Miễn phí giao hàng</li><li>Đà Nẵng giao 1 ngày, tỉnh khác 3 đến 4 ngày</li></ul>
-    <a class="btn" href="#nguoi-nhan" data-qty="3">Đặt 3 hộp</a>
-    <p class="o-alt"><a href="#nguoi-nhan" data-qty="1">Lấy 1 hộp, 95.000đ</a><a href="#nguoi-nhan" data-qty="6">Lấy 6 hộp, 478.000đ</a></p>
+<section class="buy" id="dat-hang">
+  <div class="in panel">
+    <h2>Lấy 3 hộp, uống đủ cả tháng, bớt 46.000đ</h2>
+    <form id="order" data-url="" novalidate>
+      <div id="fields">
+        <fieldset class="qty">
+          <legend class="vh">Số hộp</legend>
+          <div class="packs" id="packs"></div>
+          <details class="more" id="more"><summary>Chọn số hộp khác</summary><div class="grid" id="qty"></div></details>
+        </fieldset>
+        <div class="who" id="nguoi-nhan">
+          <p class="total" aria-live="polite"><span id="t-qty">3 hộp</span> <b id="t-sum">239.000đ</b></p>
+          <button class="nudge" id="nudge" type="button" hidden></button>
+          <label for="f-name">Họ và tên</label>
+          <input id="f-name" name="name" autocomplete="name" required maxlength="80" aria-describedby="e-name">
+          <p class="err" id="e-name"></p>
+          <label for="f-phone">Số điện thoại</label>
+          <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required maxlength="16" aria-describedby="e-phone">
+          <p class="err" id="e-phone"></p>
+          <label for="f-addr">Địa chỉ nhận hàng</label>
+          <textarea id="f-addr" name="address" rows="2" autocomplete="street-address" required maxlength="300" placeholder="Số nhà, đường, phường/xã, tỉnh/thành" aria-describedby="e-address"></textarea>
+          <p class="err" id="e-address"></p>
+          <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <button class="btn" type="submit">Đặt trà</button>
+          <button class="btn alt" id="go-zalo" type="button">Đặt qua Zalo</button>
+          <p class="err" id="e-send" role="alert"></p>
+          <p class="small" id="how"></p>
+          <p class="small"><b>Nhận hàng mới trả tiền, miễn phí giao.</b> Đà Nẵng 1 ngày, tỉnh khác 3 đến 4 ngày.</p>
+          <p class="small">Thông tin chỉ dùng để gọi xác nhận và giao hàng.</p>
+        </div>
+      </div>
+      <div class="send" id="send" hidden tabindex="-1">
+        <h3>Còn một bước: bấm Gửi</h3>
+        <p id="send-tip"></p>
+        <pre id="msg"></pre>
+        <a class="btn" id="sms" href="#">Mở lại tin nhắn</a>
+        <button class="btn alt" id="zalo" type="button">Gửi qua Zalo</button>
+        <p>Gửi qua Zalo: mở Zalo xong, bà con nhấn giữ ô nhắn tin, chọn Dán, rồi bấm Gửi.</p>
+        <p id="zalo-tip" role="status"></p>
+        <button class="plain" id="edit" type="button">Sửa lại đơn</button>
+      </div>
+      <div class="send" id="done" hidden tabindex="-1">
+        <h3>Đã gửi đơn</h3>
+        <p>Bác Học sẽ gọi lại để xác nhận. Cần gấp, bà con gọi <a href="tel:0384176477">0384 176 477</a>.</p>
+      </div>
+    </form>
+    <p class="other">Không quen điền thì bà con gọi <a href="tel:0384176477">0384 176 477</a> hoặc <a href="https://zalo.me/0384176477" target="_blank" rel="noopener">nhắn Zalo</a>. Trà cũng có bán trên <a href="https://vn.shp.ee/r6TyfpME" target="_blank" rel="noopener">Shopee</a> và <a href="https://vt.tiktok.com/ZSG2L2Awg/?page=TikTokShop" target="_blank" rel="noopener">TikTok Shop</a>, giá theo từng sàn.</p>
+  </div>
+</section>
+
+<section class="papers">
+  <div class="in">
+    <h2>Xem giấy tờ rồi hẵng mua</h2>
+    <p class="lead">Trà đã gửi thử nghiệm, đã tự công bố. Bản chụp tôi để hết ở đây, bà con bấm vào từng tờ mà đọc.</p>
+    <div class="docs" id="docs">
+      <button type="button" data-p="1"><img src="docs/thumb1.jpg" alt="" loading="lazy"><span>Giấy biên nhận hồ sơ tự công bố số 15315/TCB</span></button>
+      <button type="button" data-p="2,3,4"><img src="docs/thumb2.jpg" alt="" loading="lazy"><span>Bản tự công bố sản phẩm số 02/AHHA/2026</span></button>
+      <button type="button" data-p="5,6,7"><img src="docs/thumb5.jpg" alt="" loading="lazy"><span>Phiếu kết quả thử nghiệm của VNTEST, ngày 16/10/2026</span></button>
+      <button type="button" data-p="8"><img src="docs/thumb8.jpg" alt="" loading="lazy"><span>Chứng nhận ISO 22000:2018 của nơi sản xuất</span></button>
+    </div>
   </div>
 </section>
 
@@ -148,70 +202,6 @@
   </div>
 </section>
 
-<section class="buy" id="dat-hang">
-  <div class="in panel">
-    <h2>Lấy 3 hộp, uống đủ cả tháng, bớt 46.000đ</h2>
-    <p class="sold">Hơn 2.000 hộp đã bán</p>
-    <form id="order" data-url="" novalidate>
-      <div id="fields">
-        <fieldset class="qty">
-          <legend class="vh">Số hộp</legend>
-          <div class="packs" id="packs"></div>
-          <details class="more" id="more"><summary>Chọn số hộp khác</summary><div class="grid" id="qty"></div></details>
-        </fieldset>
-        <div class="who" id="nguoi-nhan">
-          <p class="total" aria-live="polite"><span id="t-qty">3 hộp</span> <b id="t-sum">239.000đ</b></p>
-          <button class="nudge" id="nudge" type="button" hidden></button>
-          <label for="f-name">Họ và tên</label>
-          <input id="f-name" name="name" autocomplete="name" required maxlength="80" aria-describedby="e-name">
-          <p class="err" id="e-name"></p>
-          <label for="f-phone">Số điện thoại</label>
-          <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required maxlength="16" aria-describedby="e-phone">
-          <p class="err" id="e-phone"></p>
-          <label for="f-addr">Địa chỉ nhận hàng</label>
-          <textarea id="f-addr" name="address" rows="2" autocomplete="street-address" required maxlength="300" placeholder="Số nhà, đường, phường/xã, tỉnh/thành" aria-describedby="e-address"></textarea>
-          <p class="err" id="e-address"></p>
-          <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-          <button class="btn" type="submit">Đặt trà</button>
-          <button class="btn alt" id="go-zalo" type="button">Đặt qua Zalo</button>
-          <p class="err" id="e-send" role="alert"></p>
-          <p class="small" id="how"></p>
-          <p class="small"><b>Nhận hàng mới trả tiền, miễn phí giao.</b> Đà Nẵng 1 ngày, tỉnh khác 3 đến 4 ngày.</p>
-          <p class="small">Thông tin chỉ dùng để gọi xác nhận và giao hàng.</p>
-        </div>
-      </div>
-      <div class="send" id="send" hidden tabindex="-1">
-        <h3>Còn một bước: bấm Gửi</h3>
-        <p id="send-tip"></p>
-        <pre id="msg"></pre>
-        <a class="btn" id="sms" href="#">Mở lại tin nhắn</a>
-        <button class="btn alt" id="zalo" type="button">Gửi qua Zalo</button>
-        <p>Gửi qua Zalo: mở Zalo xong, bà con nhấn giữ ô nhắn tin, chọn Dán, rồi bấm Gửi.</p>
-        <p id="zalo-tip" role="status"></p>
-        <button class="plain" id="edit" type="button">Sửa lại đơn</button>
-      </div>
-      <div class="send" id="done" hidden tabindex="-1">
-        <h3>Đã gửi đơn</h3>
-        <p>Bác Học sẽ gọi lại để xác nhận. Cần gấp, bà con gọi <a href="tel:0384176477">0384 176 477</a>.</p>
-      </div>
-    </form>
-    <p class="other">Không quen điền thì bà con gọi <a href="tel:0384176477">0384 176 477</a> hoặc <a href="https://zalo.me/0384176477" target="_blank" rel="noopener">nhắn Zalo</a>. Trà cũng có bán trên <a href="https://vn.shp.ee/r6TyfpME" target="_blank" rel="noopener">Shopee</a> và <a href="https://vt.tiktok.com/ZSG2L2Awg/?page=TikTokShop" target="_blank" rel="noopener">TikTok Shop</a>, giá theo từng sàn.</p>
-  </div>
-</section>
-
-<section class="papers">
-  <div class="in">
-    <h2>Xem giấy tờ rồi hẵng mua</h2>
-    <p class="lead">Trà đã gửi thử nghiệm, đã tự công bố. Bản chụp tôi để hết ở đây, bà con bấm vào từng tờ mà đọc.</p>
-    <div class="docs" id="docs">
-      <button type="button" data-p="1"><img src="docs/thumb1.jpg" alt="" loading="lazy"><span>Giấy biên nhận hồ sơ tự công bố số 15315/TCB</span></button>
-      <button type="button" data-p="2,3,4"><img src="docs/thumb2.jpg" alt="" loading="lazy"><span>Bản tự công bố sản phẩm số 02/AHHA/2026</span></button>
-      <button type="button" data-p="5,6,7"><img src="docs/thumb5.jpg" alt="" loading="lazy"><span>Phiếu kết quả thử nghiệm của VNTEST, ngày 16/10/2026</span></button>
-      <button type="button" data-p="8"><img src="docs/thumb8.jpg" alt="" loading="lazy"><span>Chứng nhận ISO 22000:2018 của nơi sản xuất</span></button>
-    </div>
-  </div>
-</section>
-
 <section class="gift">
   <div class="in two">
     <div>
@@ -271,6 +261,6 @@
 
 <div class="dock" id="dock"><a class="btn alt" href="tel:0384176477">Gọi điện</a><a class="btn" id="dock-go" href="#dat-hang">Đặt trà</a></div>
 <dialog id="dv" aria-label="Bản chụp giấy tờ"><div class="bar"><b></b><button type="button">Đóng</button></div><div class="pages"></div></dialog>
-<script src="assets/mua-tra.js?v=9"></script>
+<script src="assets/mua-tra.js?v=10"></script>
 </body>
 </html>
