@@ -111,7 +111,9 @@ html.big .grid b{font-size:19px}
 .who [aria-invalid=true]{border-color:var(--red)}
 .err{color:var(--red-d);font-weight:600;margin:-10px 0 16px}
 .err:empty{display:none}
-#e-send{margin:14px 0 0}
+#e-send{margin:18px 0 0}
+.backup{display:grid;gap:14px;margin:16px 0 24px}
+.backup[hidden]{display:none}
 .hp{position:absolute;left:-9999px}
 .total{display:flex;justify-content:space-between;align-items:baseline;max-width:none;margin:8px 0 14px;font-weight:600;font-size:22px}
 .total b{font:700 40px/1.1 "Be Vietnam Pro",sans-serif;color:var(--red)}
