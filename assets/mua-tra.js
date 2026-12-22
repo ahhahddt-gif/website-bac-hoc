@@ -86,7 +86,7 @@
     let ok = true;
     try { await navigator.clipboard.writeText($('#msg').textContent); } catch (_) { ok = false; }
     $('#zalo-tip').textContent = ok
-      ? 'Đã chép đơn. Trong Zalo, bà con nhấn giữ ô nhắn tin, chọn Dán, rồi bấm Gửi.'
+      ? 'Đã chép đơn.'
       : 'Máy chưa cho chép tự động. Bà con nhấn giữ phần đơn ở trên để chép, rồi dán vào Zalo.';
     if (ok) location.href = 'https://zalo.me/' + PHONE;
   });
