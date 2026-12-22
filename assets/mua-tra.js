@@ -22,7 +22,7 @@
   const less = n => n * price(1) - price(n);
   const radio = n => `<input type="radio" name="qty" value="${n}"${n === start ? ' checked' : ''}>`;
   $('#packs').innerHTML = MAIN.map(n =>
-    `<label>${radio(n)}<span class="n">${n} hộp</span><b>${vnd(price(n))}</b><span class="d">Uống ${n * 10}–${n * 15} ngày</span>${less(n) ? `<span class="l">Bớt ${vnd(less(n))}</span>` : ''}</label>`).join('');
+    `<label>${radio(n)}<img src="img/mua-tra/${n}-hop.webp" alt="" width="640" height="540"><span class="n">${n} hộp</span><b>${vnd(price(n))}</b><span class="d">Uống ${n * 10}–${n * 15} ngày</span>${less(n) ? `<span class="l">Bớt ${vnd(less(n))}</span>` : ''}</label>`).join('');
   $('#qty').innerHTML = PRICES.map((p, i) => i + 1).filter(n => !MAIN.includes(n)).map(n =>
     `<label>${radio(n)}<span>${n} hộp</span><b>${vnd(price(n))}</b></label>`).join('');
   const f = $('#order'), E = n => f.elements[n];
