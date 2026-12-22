@@ -15,7 +15,7 @@
   // chọn số hộp; ?hop=1 trên link quảng cáo sẽ chọn sẵn 1 hộp, không ghi thì gợi ý 3 hộp
   // Mỗi ngày uống 2-3 gói nên một hộp 30 gói dùng 10-15 ngày.
   const MAIN = [1, 3, 6];
-  const WHO = {1: 'Uống thử cho biết', 3: 'Đủ uống cả tháng', 6: 'Cả nhà cùng uống'};
+  const WHO = {1: 'Uống thử', 3: 'Đủ uống cả tháng', 6: 'Cả nhà cùng uống'};
   const want = parseInt(new URLSearchParams(location.search).get('hop'), 10);
   const start = want >= 1 && want <= PRICES.length ? want : 3;
   const price = n => PRICES[n - 1];
@@ -44,7 +44,7 @@
     $('#nudge').hidden = n >= 6;
     if (n < 6) {
       $('#nudge').dataset.to = up;
-      $('#nudge').textContent = `Thêm ${vnd(price(up) - price(n))} là có ${up} hộp, tiết kiệm ${vnd(less(up))}. Bấm để đổi sang ${up} hộp`;
+      $('#nudge').textContent = `Thêm ${vnd(price(up) - price(n))} là bà con có ${up} hộp, tiết kiệm ${vnd(less(up))}. Bấm vào đây để lấy ${up} hộp`;
     }
     label();
   };
