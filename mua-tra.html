@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/mua-tra.css?v=11">
+<link rel="stylesheet" href="assets/mua-tra.css?v=12">
 <script>try{if(localStorage.fs==="1")document.documentElement.classList.add("big")}catch(e){}</script>
 </head>
 <body>
@@ -50,7 +50,7 @@
   <div class="in panel">
     <h2>Mua 3 hộp, tiết kiệm 46.000đ</h2>
     <p class="lead">Chọn số hộp, ghi địa chỉ, trà tới tận nhà. Cầm hộp trà trên tay rồi mới trả tiền.</p>
-    <form id="order" data-key="" data-url="" novalidate>
+    <form id="order" data-url="https://script.google.com/macros/s/AKfycbzuxfjW-rcUp-8TIySIGT43UkbIXiTR7RqtU8HRyA84Tzg65ZkBuPVd4tU7YIjW74jH/exec" novalidate>
       <div id="fields">
         <fieldset class="qty">
           <legend class="vh">Số hộp</legend>
@@ -77,22 +77,10 @@
           <p class="err" id="e-address"></p>
           <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
           <button class="btn" type="submit">Mua ngay</button>
-          <button class="btn alt" id="go-zalo" type="button">Mua qua Zalo</button>
           <p class="err" id="e-send" role="alert"></p>
-          <p class="small" id="how"></p>
           <p class="small"><b>Chưa phải trả đồng nào lúc này.</b> Đà Nẵng 1 ngày có trà, tỉnh khác 3 đến 4 ngày.</p>
           <p class="small">Thông tin chỉ dùng để gọi xác nhận và giao hàng.</p>
         </div>
-      </div>
-      <div class="send" id="send" hidden tabindex="-1">
-        <h3>Còn một bước: bấm Gửi</h3>
-        <p id="send-tip"></p>
-        <pre id="msg"></pre>
-        <a class="btn" id="sms" href="#">Mở lại tin nhắn</a>
-        <button class="btn alt" id="zalo" type="button">Gửi qua Zalo</button>
-        <p>Gửi qua Zalo: mở Zalo xong, bà con nhấn giữ ô nhắn tin, chọn Dán, rồi bấm Gửi.</p>
-        <p id="zalo-tip" role="status"></p>
-        <button class="plain" id="edit" type="button">Sửa lại đơn</button>
       </div>
       <div class="send" id="done" hidden tabindex="-1">
         <h3>Đã nhận đơn, cảm ơn bà con!</h3>
@@ -269,6 +257,6 @@
 
 <div class="dock" id="dock"><a class="btn alt" href="tel:0384176477">Gọi điện</a><a class="btn" id="dock-go" href="#dat-hang">Mua trà</a></div>
 <dialog id="dv" aria-label="Bản chụp giấy tờ"><div class="bar"><b></b><button type="button">Đóng</button></div><div class="pages"></div></dialog>
-<script src="assets/mua-tra.js?v=11"></script>
+<script src="assets/mua-tra.js?v=12"></script>
 </body>
 </html>

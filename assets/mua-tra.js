@@ -1,7 +1,6 @@
 {
   const $ = s => document.querySelector(s);
   const PRICES = [95000, 175000, 239000, 319000, 399000, 478000, 559000, 639000, 717000, 799000];
-  const PHONE = '0384176477';
   const vnd = n => n.toLocaleString('de-DE') + 'đ';
 
   // nút phóng to chữ, dùng chung lựa chọn với website
@@ -28,17 +27,10 @@
     `<label>${radio(n)}<span>${n} hộp</span><b>${vnd(price(n))}</b><em>Tiết kiệm ${vnd(less(n))}</em></label>`).join('');
   const f = $('#order'), E = n => f.elements[n];
   const qty = () => +E('qty').value;
-  // Máy có màn cảm ứng thì gửi bằng tin nhắn, máy tính thì gửi qua Zalo.
-  const phone = matchMedia('(pointer:coarse)').matches;
-  // data-key: khóa Web3Forms, đơn về email. data-url: Apps Script, đơn về Google Sheet. Có một trong hai là mua thẳng trên trang.
-  const direct = () => !!(f.dataset.key || f.dataset.url);
   const label = () => {
-    const n = qty(), auto = direct();
-    f.querySelector('[type=submit]').textContent = auto ? `Mua ngay ${n} hộp, ${vnd(price(n))}` : `Mua ${n} hộp qua ${phone ? 'tin nhắn' : 'Zalo'}`;
-    $('#go-zalo').hidden = auto || !phone;
-    $('#how').hidden = auto;
-    $('#how').textContent = `Bấm nút là đơn được viết sẵn. ${phone ? 'Tin nhắn mở ra, bà con chỉ cần bấm Gửi.' : 'Zalo mở ra, bà con dán đơn vào rồi bấm Gửi.'}`;
-    $('#dock-go').textContent = `Mua ${n} hộp, ${vnd(price(n))}`;
+    const t = `${qty()} hộp, ${vnd(price(qty()))}`;
+    f.querySelector('[type=submit]').textContent = 'Mua ngay ' + t;
+    $('#dock-go').textContent = 'Mua ' + t;
   };
   const upd = () => {
     const n = qty();
@@ -62,11 +54,6 @@
   document.querySelectorAll('a[data-qty]').forEach(a => a.addEventListener('click', () => pick(+a.dataset.qty)));
   upd();
 
-  const show = id => {
-    ['fields', 'send', 'done'].forEach(x => { $('#' + x).hidden = x !== id; });
-    if (id !== 'fields') $('#' + id).focus({preventScroll: true});
-    f.scrollIntoView({block: 'start'});
-  };
   const cleanPhone = () => E('phone').value.replace(/[^\d+]/g, '');
   const checks = {
     name: () => E('name').value.trim() ? '' : 'Bà con ghi giúp họ tên.',
@@ -87,78 +74,32 @@
     E(n).addEventListener('input', () => { try { sessionStorage['don-' + n] = E(n).value; } catch (_) {} });
   });
 
-  const orderText = () => [
-    'Đặt Trà Ngũ Vị Thảo Bác Học',
-    `${qty()} hộp, ${vnd(PRICES[qty() - 1])}, miễn phí giao hàng`,
-    'Tên: ' + E('name').value.trim(),
-    'Điện thoại: ' + cleanPhone(),
-    'Địa chỉ: ' + E('address').value.trim()
-  ].join('\n');
-
   const valid = () => {
     $('#e-send').textContent = '';
     const bad = Object.keys(checks).filter(n => !check(n));
     if (bad.length) { E(bad[0]).focus(); return false; }
     return !E('website').value;
   };
-  // soạn đơn rồi mở luôn tin nhắn hoặc Zalo; màn hình sau để khách mở lại nếu máy không tự mở
-  const handOff = zalo => {
-    const t = orderText();
-    $('#msg').textContent = t;
-    $('#sms').href = `sms:${PHONE}?&body=${encodeURIComponent(t)}`;
-    $('#zalo-tip').textContent = '';
-    $('#send-tip').textContent = zalo
-      ? 'Đơn chưa gửi đi đâu nhé. Bà con mở Zalo, dán đơn dưới đây vào ô nhắn tin rồi bấm Gửi.'
-      : 'Đơn chưa gửi đi đâu nhé. Bà con bấm Gửi trong tin nhắn vừa mở ra. Nếu máy không tự mở, bấm nút dưới đây.';
-    show('send');
-    if (zalo) openZalo(); else location.href = $('#sms').href;
-  };
-
   f.addEventListener('submit', async e => {
     e.preventDefault();
     if (!valid()) return;
-
-    // Chưa có nơi nhận đơn thì khách gửi đơn soạn sẵn qua tin nhắn hoặc Zalo.
-    if (!direct()) { handOff(!phone); return; }
     const btn = f.querySelector('[type=submit]'), n = qty(), sum = vnd(price(n));
+    const data = new URLSearchParams(new FormData(f));
+    data.set('phone', cleanPhone());
     btn.disabled = true; btn.textContent = 'Đang gửi đơn…';
     try {
-      if (f.dataset.key) {
-        const res = await fetch('https://api.web3forms.com/submit', {
-          method: 'POST',
-          headers: {'Content-Type': 'application/json', Accept: 'application/json'},
-          body: JSON.stringify({
-            access_key: f.dataset.key, from_name: 'Trang mua trà Bác Học',
-            subject: `Đơn mới: ${n} hộp, ${sum}, ${E('name').value.trim()}`,
-            'Số hộp': n, 'Thu khi giao': sum, 'Họ tên': E('name').value.trim(),
-            'Điện thoại': cleanPhone(), 'Địa chỉ': E('address').value.trim()
-          })
-        });
-        if (!res.ok) throw new Error(res.status);
-      } else {
-        const data = new URLSearchParams(new FormData(f));
-        data.set('phone', cleanPhone()); data.set('total', sum); data.set('page', location.pathname);
-        await fetch(f.dataset.url, {method: 'POST', mode: 'no-cors', body: data});
-      }
+      // Apps Script ghi đơn vào Google Sheet rồi trả về {ok: true}; chỉ báo đã nhận khi có câu trả lời đó
+      const res = await fetch(f.dataset.url, {method: 'POST', body: data});
+      if (!(await res.json()).ok) throw new Error('not saved');
       $('#done-tip').textContent = `${n} hộp, ${sum}, miễn phí giao. Tôi sẽ gọi số ${cleanPhone()} để xác nhận rồi gửi trà đi. Nhận trà rồi bà con mới trả tiền.`;
-      show('done');
+      $('#fields').hidden = true; $('#done').hidden = false;
+      $('#done').focus({preventScroll: true});
+      f.scrollIntoView({block: 'start'});
     } catch (_) {
       $('#e-send').textContent = 'Đơn chưa gửi được, có thể do mạng yếu. Bà con bấm lại, hoặc gọi 0384 176 477.';
     }
     btn.disabled = false; label();
   });
-
-  const openZalo = async () => {
-    let ok = true;
-    try { await navigator.clipboard.writeText($('#msg').textContent); } catch (_) { ok = false; }
-    $('#zalo-tip').textContent = ok
-      ? 'Đã chép đơn.'
-      : 'Máy chưa cho chép tự động. Bà con nhấn giữ phần đơn ở trên để chép, rồi dán vào Zalo.';
-    if (ok) location.href = 'https://zalo.me/' + PHONE;
-  };
-  $('#zalo').addEventListener('click', openZalo);
-  $('#go-zalo').addEventListener('click', () => { if (valid()) handOff(true); });
-  $('#edit').addEventListener('click', () => show('fields'));
 
   // xem giấy tờ
   const dv = $('#dv');

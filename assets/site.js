@@ -94,9 +94,10 @@
       const btn = f.querySelector('button[type=submit]');
       btn.disabled = true; btn.textContent = 'Đang gửi…';
       const data = new URLSearchParams(new FormData(f));
-      data.set('phone', ph); data.set('total', tot.textContent); data.set('page', location.pathname);
+      data.set('phone', ph);
       try {
-        await fetch(url, {method: 'POST', mode: 'no-cors', body: data});
+        const res = await fetch(url, {method: 'POST', body: data});
+        if (!(await res.json()).ok) throw new Error('not saved');
         f.classList.add('sent'); ok.hidden = false; ok.focus();
       } catch (_) {
         err.innerHTML = 'Chưa gửi được, có thể do mạng yếu. Bà con thử lại, hoặc gọi <a href="tel:0384176477">0384 176 477</a>.';
