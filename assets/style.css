@@ -381,3 +381,6 @@ a.chip[aria-current]{background:var(--moss);border-color:var(--moss);color:var(-
 .pair2{margin-top:32px;padding:14px 0 14px 18px;border-left:3px solid var(--moss2);color:var(--soft);font-size:19px}
 .pair2 b{color:var(--moss);margin-right:6px}
 .pair2 a{color:var(--copper);font-weight:600;white-space:nowrap}
+.summary{margin:14px 0 0;font-size:20px}
+.more-topic{margin-top:22px;color:var(--soft)}
+.more-topic a{color:var(--copper);font-weight:600}
