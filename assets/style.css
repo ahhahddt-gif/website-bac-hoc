@@ -368,3 +368,16 @@ h1 em{font-style:italic;font-weight:500;color:var(--moss2)}
 .menu-btn{border-radius:10px}
 .dock{border-top:1px solid var(--line);box-shadow:none}
 .hero3 .lead{margin-top:20px}
+/* v5: topic hub, lighter tea note, chips as links */
+a.chip{display:inline-flex;align-items:center;text-decoration:none}
+a.chip[aria-current]{background:var(--moss);border-color:var(--moss);color:var(--cream)}
+.topics{list-style:none;padding:0;margin:8px 0 40px;display:grid;gap:0;border-top:2px solid var(--moss)}
+@media(min-width:800px){.topics{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:40px}}
+.topics a{display:grid;grid-template-columns:1fr auto;gap:2px 16px;padding:18px 0;border-bottom:1px solid var(--line);text-decoration:none;min-height:72px}
+.topics b{font-family:"Lora",serif;font-size:24px;color:var(--moss)}
+.topics em{font-style:normal;font-weight:600;color:var(--copper);grid-row:1;grid-column:2;align-self:center}
+.topics span{grid-column:1/-1;color:var(--soft);font-size:18px;line-height:1.55}
+.sub-h{font-size:26px;margin:0 0 18px}
+.pair2{margin-top:32px;padding:14px 0 14px 18px;border-left:3px solid var(--moss2);color:var(--soft);font-size:19px}
+.pair2 b{color:var(--moss);margin-right:6px}
+.pair2 a{color:var(--copper);font-weight:600;white-space:nowrap}
