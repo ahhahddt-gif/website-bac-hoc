@@ -384,3 +384,7 @@ a.chip[aria-current]{background:var(--moss);border-color:var(--moss);color:var(-
 .summary{margin:14px 0 0;font-size:20px}
 .more-topic{margin-top:22px;color:var(--soft)}
 .more-topic a{color:var(--copper);font-weight:600}
+/* photo credit under a post's cover */
+.article .cover:has(+.credit){margin-bottom:0}
+.credit{margin:8px 0 26px;font-size:18px;color:var(--soft)}
+.credit a{color:inherit}
