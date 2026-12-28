@@ -388,3 +388,14 @@ a.chip[aria-current]{background:var(--moss);border-color:var(--moss);color:var(-
 .article .cover:has(+.credit){margin-bottom:0}
 .credit{margin:8px 0 26px;font-size:18px;color:var(--soft)}
 .credit a{color:inherit}
+
+/* chính sách, thông tin hàng hóa */
+.goods{margin:0;border-top:1px solid var(--line)}
+.goods div{display:grid;gap:2px 24px;padding:12px 0;border-bottom:1px solid var(--line)}
+.goods dt{color:var(--soft)}
+.goods dd{margin:0}
+@media(min-width:640px){.goods div{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}}
+.goods-h{margin:36px 0 12px}
+.toc{list-style:none;padding:0!important;margin:24px 0 0;display:flex;flex-wrap:wrap;gap:0 24px}
+.toc a{display:inline-flex;align-items:center;min-height:48px}
+.article h2[id]{scroll-margin-top:100px}
