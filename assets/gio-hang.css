@@ -61,6 +61,7 @@
 .why h3{margin:14px 0 6px}
 .why p{margin:0;font-size:19px;line-height:1.6}
 @media(min-width:760px){.why{grid-template-columns:repeat(6,minmax(0,1fr))}.why article{grid-column:span 2}.why article:nth-child(-n+2){grid-column:span 3}}
+@media(min-width:760px){.why.six article:nth-child(n){grid-column:span 2}}
 .cards.one{max-width:460px;margin-top:22px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .card .cod,.cod{margin:4px 0 0;font-size:18px;font-weight:600;color:var(--moss2)}
