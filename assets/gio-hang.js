@@ -43,8 +43,14 @@
       ${gift ? `<p class="c-gift">${gift}</p>` : ''}
       ${c.nudge[n] ? `<button type="button" class="nudge" data-to="${c.to || n + 1}">${c.nudge[n]}</button>` : ''}
       ${n >= MAX ? '<p class="c-gift">Cần nhiều hơn 10 hộp, bà con gọi 0384 176 477.</p>' : ''}</li>`).join('');
-    $('#c-more').innerHTML = Object.keys(C).filter(k => !cart[k]).map(k =>
-      `<button type="button" data-more="${k}"><span>${C[k].name}<small>${vnd(C[k].prices[0])} một hộp</small></span><b class="plus">+ Thêm</b></button>`).join('');
+    // Whatever is not in the cart yet can be added with one tap on 1, 2 or 3 boxes.
+    $('#c-more').innerHTML = Object.keys(C).filter(k => !cart[k]).map(k => {
+      const c = C[k];
+      return `<div class="m"><div class="c-pic">${pic(c)}</div><div><h3>${c.name}</h3><small>${c.kind}</small></div>
+      <div class="m-q">${[1, 2, 3].map(n => `<button type="button" data-more="${k}:${n}" aria-label="Thêm ${n} hộp ${c.name}, ${vnd(c.prices[n - 1])}"><b>${n} hộp</b><span>${vnd(c.prices[n - 1])}</span></button>`).join('')}</div>
+      ${c.gift ? `<small class="m-g">Mua ${c.gift[0]} hộp: ${c.gift[1].toLowerCase()}</small>` : ''}</div>`;
+    }).join('');
+    $('#cart-h').textContent = count ? 'Giỏ hàng' : 'Mua hàng';
 
     $('#c-empty').classList.toggle('is-off', count > 0);
     ['#c-fill', '#c-pay'].forEach(s => $(s).classList.toggle('is-off', !count));
@@ -89,19 +95,10 @@
   addEventListener('storage', e => { if (e.key === 'gio') { load(); draw(); } });
   addEventListener('pageshow', e => { if (e.persisted) { load(); draw(); } });
 
-  let tt;
-  const toast = t => { const e = $('#toast'); e.textContent = t; e.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => e.classList.remove('on'), 2600); };
-
   document.addEventListener('click', e => {
-    const b = e.target.closest('[data-cart],[data-add],[data-buy],[data-set]'); if (!b) return;
+    const b = e.target.closest('[data-cart],[data-set]'); if (!b) return;
     const d = b.dataset;
     if ('cart' in d) { e.preventDefault(); open(); }
-    else if (d.add) {
-      const had = cart[d.add] || 0;
-      set(d.add, had + 1);
-      toast(had >= MAX ? 'Mỗi đơn tối đa 10 hộp, cần thêm bà con gọi 0384 176 477' : `Đã thêm vào giỏ: ${cart[d.add]} hộp ${C[d.add].name}`);
-    }
-    else if (d.buy) { if (!cart[d.buy]) set(d.buy, 1); open(); }
     else { const [k, n] = d.set.split(':'); set(k, +n); open(); }
   });
   $('#c-list').addEventListener('click', e => {
@@ -114,8 +111,8 @@
   });
   $('#c-more').addEventListener('click', e => {
     const b = e.target.closest('[data-more]'); if (!b) return;
-    const k = b.dataset.more;
-    set(k, 1); $(`#c-list [data-k="${k}"] [data-d="1"]`).focus({preventScroll: true});
+    const [k, n] = b.dataset.more.split(':');
+    set(k, +n); $(`#c-list [data-k="${k}"] [data-d="1"]`).focus({preventScroll: true});
   });
 
   // Order -> Google Sheet
@@ -133,6 +130,19 @@
     return !m;
   };
   Object.keys(checks).forEach(n => E(n).addEventListener('input', () => { if (E(n).hasAttribute('aria-invalid')) mark(n); }));
+
+  // Fewer taps while typing: Enter goes to the next box, and a complete phone number moves on to the address by itself (once).
+  const next = {name: 'phone', phone: 'address'};
+  form.addEventListener('keydown', e => {
+    if (e.key !== 'Enter' || e.isComposing || !e.target.matches('input,textarea')) return;
+    e.preventDefault();
+    if (next[e.target.name]) E(next[e.target.name]).focus(); else e.target.blur();
+  });
+  let moved = false;
+  E('phone').addEventListener('input', () => {
+    if (moved || !/^0\d{9}$/.test(phone()) || E('address').value || document.activeElement !== E('phone')) return;
+    moved = true; E('address').focus();
+  });
 
   form.addEventListener('submit', async e => {
     e.preventDefault();

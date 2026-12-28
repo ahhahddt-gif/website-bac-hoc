@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;1,500;1,600&family=Dancing+Script:wght@600&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css?v=6">
-<link rel="stylesheet" href="assets/gio-hang.css?v=2">
+<link rel="stylesheet" href="assets/gio-hang.css?v=3">
 <script>try{if(localStorage.fs==="1")document.documentElement.classList.add("big")}catch(e){}</script>
 </head>
 <body>
@@ -75,15 +75,16 @@
   </div>
 </footer>
 <div class="dock">
-  <a class="btn line" href="tel:0384176477">Gọi điện</a>
-  <a class="btn" href="https://zalo.me/0384176477" target="_blank" rel="noopener">Nhắn Zalo</a>
-  <a class="btn dock-cart" href="#gio-hang" data-cart><span>Giỏ hàng (<span data-count></span>)</span><b data-sum></b></a>
+  <a class="btn line" href="tel:0384176477">Gọi</a>
+  <a class="btn line" href="https://zalo.me/0384176477" target="_blank" rel="noopener">Zalo</a>
+  <a class="btn dock-buy" href="#gio-hang" data-cart>Mua hàng</a>
+  <a class="btn dock-cart" href="#gio-hang" data-cart><span>Đặt hàng (<span data-count></span> hộp)</span><b data-sum></b></a>
 </div>
 <dialog class="cart" id="cart" aria-labelledby="cart-h">
 <form id="cart-form" data-url="https://script.google.com/macros/s/AKfycbzuxfjW-rcUp-8TIySIGT43UkbIXiTR7RqtU8HRyA84Tzg65ZkBuPVd4tU7YIjW74jH/exec" novalidate>
   <header class="c-top"><h2 id="cart-h" tabindex="-1">Giỏ hàng</h2><button class="c-x" type="button" data-close>Đóng ✕</button></header>
   <div class="c-empty" id="c-empty">
-    <p>Giỏ hàng đang trống. Bà con bấm vào món muốn mua:</p>
+    <p>Bà con bấm số hộp muốn mua:</p>
   </div>
   <ul class="c-list" id="c-list"></ul>
   <div class="c-more" id="c-more"></div>
@@ -91,13 +92,13 @@
   <div class="c-fill" id="c-fill">
     <h3>Giao hàng cho ai?</h3>
     <label for="f-name">Họ và tên</label>
-    <input id="f-name" name="name" autocomplete="name" required maxlength="80" aria-describedby="e-name">
+    <input id="f-name" name="name" autocomplete="name" enterkeyhint="next" required maxlength="80" aria-describedby="e-name">
     <p class="ferr" id="e-name"></p>
     <label for="f-phone">Số điện thoại</label>
-    <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required maxlength="16" aria-describedby="e-phone">
+    <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" enterkeyhint="next" required maxlength="16" aria-describedby="e-phone">
     <p class="ferr" id="e-phone"></p>
     <label for="f-addr">Địa chỉ nhận hàng</label>
-    <textarea id="f-addr" name="address" rows="2" autocomplete="street-address" required maxlength="300" placeholder="Số nhà, đường, phường/xã, tỉnh/thành" aria-describedby="e-address"></textarea>
+    <textarea id="f-addr" name="address" rows="2" autocomplete="street-address" enterkeyhint="done" required maxlength="300" placeholder="Số nhà, đường, phường/xã, tỉnh/thành" aria-describedby="e-address"></textarea>
     <p class="ferr" id="e-address"></p>
     <details class="c-note"><summary>Thêm ghi chú</summary><input name="note" maxlength="200" aria-label="Ghi chú" placeholder="Ví dụ: gọi trước khi giao"></details>
     <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
@@ -124,9 +125,8 @@
   </div>
 </form>
 </dialog>
-<p class="toast" id="toast" role="status"></p>
 <script type="application/json" id="catalog">{"tra": {"name": "Trà Ngũ Vị Thảo", "kind": "Trà túi lọc, hộp 90 g (30 gói)", "img": "img/box.jpg", "url": "tra-ngu-vi-thao.html", "prices": [95000, 175000, 239000, 319000, 399000, 478000, 559000, 639000, 717000, 799000], "gift": null, "nudge": {"1": "Lấy 3 hộp chỉ 239.000đ, tiết kiệm 46.000đ", "2": "Thêm 1 hộp thành 3 hộp, tiết kiệm 46.000đ"}, "to": 3}, "nutein": {"name": "Nutein", "kind": "Thực phẩm bổ sung, hộp 600 g (20 gói)", "img": "img/nutein/hop.jpg", "url": "nutein.html", "prices": [245000, 430000, 645000, 860000, 1075000, 1290000, 1505000, 1720000, 1935000, 2150000], "gift": [3, "Tặng 1 bình lắc"], "nudge": {"1": "Lấy 2 hộp, mỗi hộp chỉ còn 215.000đ", "2": "Lấy 3 hộp, được tặng 1 bình lắc"}, "to": 0}}</script>
 <script src="assets/site.js?v=6"></script>
-<script src="assets/gio-hang.js?v=3"></script>
+<script src="assets/gio-hang.js?v=4"></script>
 </body>
 </html>
