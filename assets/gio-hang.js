@@ -1,0 +1,163 @@
+{
+  // Cart kept in this browser only. Prices come from the catalog block printed by build.py.
+  const $ = (s, r = document) => r.querySelector(s), $$ = s => document.querySelectorAll(s);
+  const C = JSON.parse($('#catalog').textContent), MAX = 10, HASH = '#gio-hang';
+  const dlg = $('#cart'), form = $('#cart-form'), send = $('#c-send'), eSend = $('#e-send');
+  const vnd = n => n.toLocaleString('vi-VN').replace(/[^\d]/g, '.') + 'đ';
+  const pic = c => c.img ? `<img src="${c.img}" alt="">` : `<span class="noimg">${c.name}</span>`;
+
+  let cart = {};
+  const load = () => {
+    let raw = {};
+    try { raw = JSON.parse(localStorage.gio || '{}') || {}; } catch (_) {}
+    cart = {};
+    for (const k in C) { const n = Math.min(MAX, parseInt(raw[k], 10) || 0); if (n > 0) cart[k] = n; }
+  };
+  const lines = () => Object.keys(C).filter(k => cart[k]).map(k => {
+    const c = C[k], n = cart[k], sum = c.prices[n - 1];
+    return {k, c, n, sum, save: c.prices[0] * n - sum, gift: c.gift && n >= c.gift[0] ? c.gift[1] : ''};
+  });
+  const add = (a, f) => a.reduce((t, x) => t + f(x), 0);
+
+  function set(k, n) {
+    if (!C[k]) return;
+    n = Math.max(0, Math.min(MAX, n));
+    if (n) cart[k] = n; else delete cart[k];
+    try { localStorage.gio = JSON.stringify(cart); } catch (_) {}
+    draw();
+  }
+
+  function draw() {
+    const L = lines(), count = add(L, l => l.n), sum = add(L, l => l.sum), save = add(L, l => l.save);
+    const gifts = L.map(l => l.gift).filter(Boolean).join(', ');
+    document.documentElement.classList.toggle('has-cart', count > 0);
+    $$('[data-count]').forEach(e => { e.textContent = count; e.hidden = !count; });
+    $$('[data-sum]').forEach(e => { e.textContent = vnd(sum); });
+    $('.cart-btn').setAttribute('aria-label', count ? `Giỏ hàng, ${count} hộp` : 'Giỏ hàng, đang trống');
+
+    $('#c-list').innerHTML = L.map(({k, c, n, sum, save, gift}) => `<li data-k="${k}">
+      <div class="c-pic">${pic(c)}</div>
+      <div><h3>${c.name}</h3><small>${c.kind}</small></div>
+      <button type="button" class="c-del" aria-label="Xóa ${c.name} khỏi giỏ">Xóa</button>
+      <div class="c-ctl"><span class="step"><button type="button" data-d="-1" aria-label="Bớt 1 hộp ${c.name}"${n < 2 ? ' disabled' : ''}>−</button><span aria-label="${n} hộp">${n}</span><button type="button" data-d="1" aria-label="Thêm 1 hộp ${c.name}"${n >= MAX ? ' disabled' : ''}>+</button></span><span class="c-line">${save ? `<s>${vnd(sum + save)}</s>` : ''}${vnd(sum)}</span></div>
+      ${gift ? `<p class="c-gift">${gift}</p>` : ''}
+      ${c.nudge[n] ? `<button type="button" class="nudge" data-to="${c.to || n + 1}">${c.nudge[n]}</button>` : ''}
+      ${n >= MAX ? '<p class="c-gift">Cần nhiều hơn 10 hộp, bà con gọi 0384 176 477.</p>' : ''}</li>`).join('');
+    $('#c-more').innerHTML = Object.keys(C).filter(k => !cart[k]).map(k =>
+      `<button type="button" data-more="${k}"><span>${C[k].name}<small>${vnd(C[k].prices[0])} một hộp</small></span><b class="plus">+ Thêm</b></button>`).join('');
+
+    $('#c-empty').classList.toggle('is-off', count > 0);
+    ['#c-fill', '#c-pay'].forEach(s => $(s).classList.toggle('is-off', !count));
+    $('#b-save').hidden = !save; $('#c-save').textContent = vnd(save);
+    $('#b-gift').hidden = !gifts; $('#c-gift').textContent = gifts;
+    $('#c-sum').textContent = vnd(sum);
+  }
+
+  // Open and close through the address (#gio-hang), so the phone's Back button closes the cart.
+  let pushed = false;
+  const reset = () => {
+    form.querySelectorAll('.was').forEach(e => { e.hidden = false; e.classList.remove('was'); });
+    $('#c-done').hidden = true;
+  };
+  const sync = () => {
+    if (location.hash === HASH) {
+      if (dlg.open) return;
+      load(); draw();
+      dlg.showModal(); document.documentElement.style.overflow = 'hidden';
+      form.scrollTop = 0; $('#cart-h').focus();
+    } else if (dlg.open) dlg.close();
+  };
+  const open = () => { if (location.hash !== HASH) { pushed = true; location.hash = HASH; } sync(); };
+  const close = () => {
+    if (location.hash !== HASH) { dlg.close(); return; }
+    if (pushed) history.back(); else { history.replaceState(null, '', location.pathname + location.search); dlg.close(); }
+  };
+  dlg.addEventListener('close', () => { document.documentElement.style.overflow = ''; pushed = false; if (!$('#c-done').hidden) reset(); });
+  dlg.addEventListener('cancel', e => { e.preventDefault(); close(); });
+  dlg.addEventListener('click', e => { if (e.target === dlg || e.target.closest('[data-close]')) close(); });
+  addEventListener('hashchange', sync);
+  addEventListener('storage', e => { if (e.key === 'gio') { load(); draw(); } });
+  addEventListener('pageshow', e => { if (e.persisted) { load(); draw(); } });
+
+  let tt;
+  const toast = t => { const e = $('#toast'); e.textContent = t; e.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => e.classList.remove('on'), 2600); };
+
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-cart],[data-add],[data-buy],[data-set]'); if (!b) return;
+    const d = b.dataset;
+    if ('cart' in d) { e.preventDefault(); open(); }
+    else if (d.add) {
+      const had = cart[d.add] || 0;
+      set(d.add, had + 1);
+      toast(had >= MAX ? 'Mỗi đơn tối đa 10 hộp, cần thêm bà con gọi 0384 176 477' : `Đã thêm vào giỏ: ${cart[d.add]} hộp ${C[d.add].name}`);
+    }
+    else if (d.buy) { if (!cart[d.buy]) set(d.buy, 1); open(); }
+    else { const [k, n] = d.set.split(':'); set(k, +n); open(); }
+  });
+  $('#c-list').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    const k = b.closest('li').dataset.k, d = b.dataset.d;
+    set(k, d ? cart[k] + +d : b.dataset.to ? +b.dataset.to : 0);
+    // the list was redrawn: put focus back on the same control
+    const li = $(`#c-list [data-k="${k}"]`), to = li && ((d && $(`[data-d="${d}"]:not(:disabled)`, li)) || $('.step button:not(:disabled)', li));
+    (to || $('#cart-h')).focus({preventScroll: true});
+  });
+  $('#c-more').addEventListener('click', e => {
+    const b = e.target.closest('[data-more]'); if (!b) return;
+    const k = b.dataset.more;
+    set(k, 1); $(`#c-list [data-k="${k}"] [data-d="1"]`).focus({preventScroll: true});
+  });
+
+  // Order -> Google Sheet
+  const E = n => form.elements[n];
+  const phone = () => E('phone').value.replace(/[^\d+]/g, '');
+  const checks = {
+    name: () => E('name').value.trim() ? '' : 'Bà con vui lòng ghi họ tên.',
+    phone: () => /^(\+?84|0)\d{9,10}$/.test(phone()) ? '' : 'Số điện thoại chưa đúng, bà con kiểm tra lại giúp.',
+    address: () => E('address').value.trim() ? '' : 'Bà con vui lòng ghi địa chỉ nhận hàng.'
+  };
+  const mark = n => {
+    const m = checks[n]();
+    $('#e-' + n).textContent = m;
+    if (m) E(n).setAttribute('aria-invalid', 'true'); else E(n).removeAttribute('aria-invalid');
+    return !m;
+  };
+  Object.keys(checks).forEach(n => E(n).addEventListener('input', () => { if (E(n).hasAttribute('aria-invalid')) mark(n); }));
+
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    eSend.textContent = '';
+    if (send.disabled) return;
+    const bad = Object.keys(checks).filter(n => !mark(n));
+    if (bad.length) { E(bad[0]).focus(); return; }
+    if (E('website').value) return;
+    const L = lines(); if (!L.length) return;
+    const total = add(L, l => l.sum), gifts = L.map(l => l.gift).filter(Boolean).join(', ');
+    const o = {name: E('name').value.trim(), phone: phone(), address: E('address').value.trim(), note: E('note').value.trim()};
+    send.disabled = true; send.textContent = 'Đang gửi…';
+    try {
+      const url = form.dataset.url;
+      // The first version of the script only knows tea. Never send it anything else: it would be written down as tea.
+      if (L.some(l => l.k !== 'tra') && !((await (await fetch(url)).json()).v >= 2)) throw new Error('old script');
+      const body = new URLSearchParams({...o, qty: cart.tra || 0, items: L.map(l => l.k + ':' + l.n).join(',')});
+      const r = await (await fetch(url, {method: 'POST', body})).json();
+      if (!r.ok) throw new Error('not saved');
+      const row = (a, b) => { const d = document.createElement('div'), t = document.createElement('dt'), v = document.createElement('dd'); t.textContent = a; v.textContent = b; d.append(t, v); return d; };
+      $('#c-receipt').replaceChildren(...L.map(l => row(l.c.name, `${l.n} hộp, ${vnd(l.sum)}`)), ...(gifts ? [row('Quà tặng', gifts)] : []),
+        row('Phí giao hàng', 'Miễn phí'), row('Tổng tiền', vnd(total) + ', đã gồm thuế và phí giao hàng'), row('Trả tiền', 'Khi nhận hàng'), row('Thời gian giao', 'Đà Nẵng 1 ngày, tỉnh khác 3 đến 4 ngày'), row('Người nhận', `${o.name}, ${o.phone}`), row('Địa chỉ', o.address),
+        ...(o.note ? [row('Ghi chú', o.note)] : []), row('Đặt lúc', new Date().toLocaleString('vi-VN', {dateStyle: 'short', timeStyle: 'short'})));
+      cart = {}; try { localStorage.gio = '{}'; } catch (_) {}
+      E('note').value = '';
+      draw();
+      ['#c-empty', '#c-more'].forEach(s => { $(s).hidden = true; $(s).classList.add('was'); });
+      $('#c-done').hidden = false; $('#c-done').focus({preventScroll: true}); form.scrollTop = 0;
+    } catch (_) {
+      const text = ['Đặt hàng Bác Học', ...L.map(l => `${l.n} hộp ${l.c.name}: ${vnd(l.sum)}`), gifts, `Tổng ${vnd(total)}, miễn phí giao hàng`,
+        'Tên: ' + o.name, 'Điện thoại: ' + o.phone, 'Địa chỉ: ' + o.address, o.note && 'Ghi chú: ' + o.note].filter(Boolean).join('\n');
+      eSend.innerHTML = `Đơn chưa gửi được. Bà con <a href="sms:0384176477?&body=${encodeURIComponent(text)}">gửi đơn bằng tin nhắn</a>, đơn đã viết sẵn, hoặc gọi <a href="tel:0384176477">0384 176 477</a>.`;
+    }
+    send.disabled = false; send.textContent = 'Đặt hàng';
+  });
+
+  load(); draw(); sync();
+}
