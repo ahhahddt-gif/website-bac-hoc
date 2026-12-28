@@ -53,6 +53,16 @@
     $('#c-sum').textContent = vnd(sum);
   }
 
+  // The last order stays on this device so the buyer can look at it again. Never name, phone or address.
+  const row = (a, b) => { const d = document.createElement('div'), t = document.createElement('dt'), v = document.createElement('dd'); t.textContent = a; v.textContent = b; d.append(t, v); return d; };
+  const showLast = () => {
+    let r = [];
+    try { r = JSON.parse(localStorage.donGanNhat || '[]'); } catch (_) {}
+    r = Array.isArray(r) ? r.filter(x => Array.isArray(x) && x.length === 2) : [];
+    $('#c-last').hidden = !r.length;
+    $('#c-last-bill').replaceChildren(...r.map(x => row(x[0], x[1])));
+  };
+
   // Open and close through the address (#gio-hang), so the phone's Back button closes the cart.
   let pushed = false;
   const reset = () => {
@@ -62,7 +72,7 @@
   const sync = () => {
     if (location.hash === HASH) {
       if (dlg.open) return;
-      load(); draw();
+      load(); draw(); showLast(); $('#c-last').open = false;
       dlg.showModal(); document.documentElement.style.overflow = 'hidden';
       form.scrollTop = 0; $('#cart-h').focus();
     } else if (dlg.open) dlg.close();
@@ -142,14 +152,15 @@
       const body = new URLSearchParams({...o, qty: cart.tra || 0, items: L.map(l => l.k + ':' + l.n).join(',')});
       const r = await (await fetch(url, {method: 'POST', body})).json();
       if (!r.ok) throw new Error('not saved');
-      const row = (a, b) => { const d = document.createElement('div'), t = document.createElement('dt'), v = document.createElement('dd'); t.textContent = a; v.textContent = b; d.append(t, v); return d; };
-      $('#c-receipt').replaceChildren(...L.map(l => row(l.c.name, `${l.n} hộp, ${vnd(l.sum)}`)), ...(gifts ? [row('Quà tặng', gifts)] : []),
-        row('Phí giao hàng', 'Miễn phí'), row('Tổng tiền', vnd(total) + ', đã gồm thuế và phí giao hàng'), row('Trả tiền', 'Khi nhận hàng, được xem hàng trước'), row('Thời gian giao', 'Đà Nẵng 1 ngày, tỉnh khác 3 đến 4 ngày'), row('Người nhận', `${o.name}, ${o.phone}`), row('Địa chỉ', o.address),
-        ...(o.note ? [row('Ghi chú', o.note)] : []), row('Đặt lúc', new Date().toLocaleString('vi-VN', {dateStyle: 'short', timeStyle: 'short'})));
+      const what = [...L.map(l => [l.c.name, `${l.n} hộp, ${vnd(l.sum)}`]), ...(gifts ? [['Quà tặng', gifts]] : []), ['Phí giao hàng', 'Miễn phí'],
+        ['Tổng tiền', vnd(total) + ', đã gồm thuế và phí giao hàng'], ['Trả tiền', 'Khi nhận hàng, được xem hàng trước'], ['Thời gian giao', 'Đà Nẵng 1 ngày, tỉnh khác 3 đến 4 ngày']];
+      const at = ['Đặt lúc', new Date().toLocaleString('vi-VN', {dateStyle: 'short', timeStyle: 'short'})];
+      $('#c-receipt').replaceChildren(...[...what, ['Người nhận', `${o.name}, ${o.phone}`], ['Địa chỉ', o.address], ...(o.note ? [['Ghi chú', o.note]] : []), at].map(x => row(x[0], x[1])));
+      try { localStorage.donGanNhat = JSON.stringify([at, ...what]); } catch (_) {}
       cart = {}; try { localStorage.gio = '{}'; } catch (_) {}
       E('note').value = '';
       draw();
-      ['#c-empty', '#c-more'].forEach(s => { $(s).hidden = true; $(s).classList.add('was'); });
+      ['#c-empty', '#c-more', '#c-last'].forEach(s => { $(s).hidden = true; $(s).classList.add('was'); });
       $('#c-done').hidden = false; $('#c-done').focus({preventScroll: true}); form.scrollTop = 0;
     } catch (_) {
       const text = ['Đặt hàng Bác Học', ...L.map(l => `${l.n} hộp ${l.c.name}: ${vnd(l.sum)}`), gifts, `Tổng ${vnd(total)}, miễn phí giao hàng`,

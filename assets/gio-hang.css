@@ -98,3 +98,6 @@ footer.c-pay .ferr{color:#b3261e;font-size:18px;line-height:1.45}
 .cart .is-off{display:none}
 .big .step{grid-template-columns:44px 38px 44px}
 @media(max-width:420px){.big .c-line{font-size:19px}.big .c-go .btn{font-size:19px}.big .c-go{gap:10px}.big .c-go p b{font-size:24px}}
+.c-last{border:0;margin:14px 0 4px}
+.c-last summary{min-height:52px;padding:8px 0;font-size:19px;font-weight:600;color:var(--moss)}
+.c-last .c-bill{margin:4px 0 14px}
