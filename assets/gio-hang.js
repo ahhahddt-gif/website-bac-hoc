@@ -144,7 +144,7 @@
       if (!r.ok) throw new Error('not saved');
       const row = (a, b) => { const d = document.createElement('div'), t = document.createElement('dt'), v = document.createElement('dd'); t.textContent = a; v.textContent = b; d.append(t, v); return d; };
       $('#c-receipt').replaceChildren(...L.map(l => row(l.c.name, `${l.n} hộp, ${vnd(l.sum)}`)), ...(gifts ? [row('Quà tặng', gifts)] : []),
-        row('Phí giao hàng', 'Miễn phí'), row('Tổng tiền', vnd(total) + ', đã gồm thuế và phí giao hàng'), row('Trả tiền', 'Khi nhận hàng'), row('Thời gian giao', 'Đà Nẵng 1 ngày, tỉnh khác 3 đến 4 ngày'), row('Người nhận', `${o.name}, ${o.phone}`), row('Địa chỉ', o.address),
+        row('Phí giao hàng', 'Miễn phí'), row('Tổng tiền', vnd(total) + ', đã gồm thuế và phí giao hàng'), row('Trả tiền', 'Khi nhận hàng, được xem hàng trước'), row('Thời gian giao', 'Đà Nẵng 1 ngày, tỉnh khác 3 đến 4 ngày'), row('Người nhận', `${o.name}, ${o.phone}`), row('Địa chỉ', o.address),
         ...(o.note ? [row('Ghi chú', o.note)] : []), row('Đặt lúc', new Date().toLocaleString('vi-VN', {dateStyle: 'short', timeStyle: 'short'})));
       cart = {}; try { localStorage.gio = '{}'; } catch (_) {}
       E('note').value = '';
