@@ -149,7 +149,7 @@
       const url = form.dataset.url;
       // The first version of the script only knows tea. Never send it anything else: it would be written down as tea.
       if (L.some(l => l.k !== 'tra') && !((await (await fetch(url)).json()).v >= 2)) throw new Error('old script');
-      const body = new URLSearchParams({...o, qty: cart.tra || 0, items: L.map(l => l.k + ':' + l.n).join(',')});
+      const body = new URLSearchParams({...o, source: 'website', qty: cart.tra || 0, items: L.map(l => l.k + ':' + l.n).join(',')});
       const r = await (await fetch(url, {method: 'POST', body})).json();
       if (!r.ok) throw new Error('not saved');
       const what = [...L.map(l => [l.c.name, `${l.n} hộp, ${vnd(l.sum)}`]), ...(gifts ? [['Quà tặng', gifts]] : []), ['Phí giao hàng', 'Miễn phí'],
