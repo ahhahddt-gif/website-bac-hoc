@@ -388,7 +388,6 @@ a.chip[aria-current]{background:var(--moss);border-color:var(--moss);color:var(-
 .article .cover:has(+.credit){margin-bottom:0}
 .credit{margin:8px 0 26px;font-size:18px;color:var(--soft)}
 .credit a{color:inherit}
-
 /* chính sách, thông tin hàng hóa */
 .goods{margin:0;border-top:1px solid var(--line)}
 .goods div{display:grid;gap:2px 24px;padding:12px 0;border-bottom:1px solid var(--line)}
