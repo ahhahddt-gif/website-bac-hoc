@@ -81,3 +81,20 @@
     });
   }
 }
+{
+  // the host lets browsers keep a page for 10 minutes: if a newer one is out, load it once
+  const fresh = async () => {
+    try {
+      const r = await fetch(location.pathname, { method: 'HEAD', cache: 'no-cache' });
+      const live = Date.parse(r.headers.get('last-modified')), key = 'moi:' + location.pathname;
+      if (!r.ok || !live || live <= Date.parse(document.lastModified) + 1000) return;
+      if (sessionStorage[key] === String(live)) return;
+      // never interrupt someone who is reading a dialog, typing or halfway down the page
+      if (document.querySelector('dialog[open]') || /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName) || scrollY > innerHeight) return;
+      sessionStorage[key] = String(live);
+      location.reload();
+    } catch (_) {}
+  };
+  fresh();
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) fresh(); });
+}
