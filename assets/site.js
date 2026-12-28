@@ -22,6 +22,17 @@
     gal.addEventListener('play', e => gal.querySelectorAll('video').forEach(v => { if (v !== e.target) v.pause(); }), true);
   }
 
+  // product photos: swipe on a phone, or press a small picture
+  const pg = $('#pg');
+  if (pg) {
+    const view = $('.pg-v', pg), dots = [...pg.querySelectorAll('.pg-t button')];
+    dots.forEach((b, i) => b.addEventListener('click', () => view.scrollTo({left: i * view.clientWidth, behavior: calm ? 'auto' : 'smooth'})));
+    view.addEventListener('scroll', () => {
+      const at = Math.round(view.scrollLeft / view.clientWidth);
+      dots.forEach((b, i) => { if (i === at) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
+    }, {passive: true});
+  }
+
   // documents viewer
   const dv = $('#dv'), dl = $('#docs4');
   if (dv && dl) {

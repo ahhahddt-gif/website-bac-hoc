@@ -15,25 +15,55 @@
 .uses li{position:relative;padding-left:28px}
 .uses li::before{content:"";position:absolute;left:3px;top:.38em;width:14px;height:7px;border-left:3px solid var(--moss2);border-bottom:3px solid var(--moss2);transform:rotate(-45deg)}
 .phead .uses{font-size:22px;gap:8px}
-/* one row per number of boxes: one tap buys that many */
-.rows{display:grid;gap:8px;margin-top:auto;padding-top:14px;max-width:520px}
-.rows button{display:grid;grid-template-columns:minmax(0,1fr) auto auto;grid-template-areas:"q t go";gap:0 12px;align-items:center;width:100%;min-height:60px;padding:6px 6px 6px 14px;border:2px solid var(--copper);border-radius:10px;background:#fffcf4;color:var(--ink);font:inherit;text-align:left;line-height:1.3;cursor:pointer}
-.rows button:active{background:#f9ecdc}
-.rows button:has(small){grid-template-areas:"q t go" "s s go"}
-.rows .q{display:contents}
-.rows .q b{grid-area:q;font-size:20px}
-.rows .t{grid-area:t}
-.rows .go{grid-area:go}
-.rows small{grid-area:s;font-size:16px;font-weight:600;color:var(--moss2)}
-.rows .t{font-weight:700;font-size:21px;color:var(--copper);white-space:nowrap;font-variant-numeric:tabular-nums}
-.rows .go{display:grid;place-items:center;align-self:stretch;min-width:68px;min-height:46px;border-radius:7px;background:var(--copper);color:#fff;font-weight:700;font-size:20px}
+/* buy box: price, number of boxes, then "Thêm vào giỏ" and "Mua ngay" side by side */
+.buy{display:grid;gap:12px;margin-top:auto;padding-top:16px;max-width:520px;scroll-margin-top:96px}
+.card .b-pr,.b-pr{margin:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;line-height:1.3;color:var(--ink)}
+.b-pr b{font-size:32px;color:var(--copper);font-variant-numeric:tabular-nums}
+.b-pr s{font-size:19px;color:var(--soft)}
+.b-pr [data-off]{flex-basis:100%;font-size:18px;font-weight:600;color:var(--moss2)}
+.buy fieldset{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0;padding:0;border:0}
+.buy legend{padding:0;margin-bottom:6px;font-size:18px;font-weight:600}
+.buy label{position:relative;cursor:pointer}
+.buy input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.buy label>span{display:grid;place-content:center;min-height:64px;padding:6px 2px;border:2px solid var(--line);border-radius:10px;background:#fffcf4;text-align:center;line-height:1.3}
+.buy label b{font-size:20px}
+.buy label small{font-size:17px;white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--soft)}
+.buy input:checked+span{border-color:var(--copper);background:#f9ecdc;box-shadow:inset 0 0 0 1px var(--copper)}
+.buy input:checked+span small{color:var(--copper-h);font-weight:600}
+.buy input:focus-visible+span{outline:3px solid var(--copper);outline-offset:3px}
+.b-go{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:8px}
+.b-go .btn{min-height:60px;padding:8px 4px;gap:6px;font-size:19px}
+@media(max-width:420px){.b-go .btn{font-size:18px}}
+.b-go .btn.line,.dock .dock-add{color:var(--copper);border-color:var(--copper);background:#fffcf4}
+.b-go svg{width:25px;height:25px;flex:none}
+/* told after adding, so the buyer can stay on the page and add the next thing */
+.toast{position:fixed;z-index:35;right:24px;bottom:24px;width:min(440px,calc(100% - 28px));display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center;padding:12px 12px 12px 18px;border:2px solid #fffcf4;border-radius:10px;background:var(--moss);color:#fff;visibility:hidden;opacity:0;transform:translateY(12px);transition:opacity 160ms ease-out,transform 160ms ease-out,visibility 0s 160ms}
+.toast.on{visibility:visible;opacity:1;transform:none;transition-delay:0s}
+.toast p{margin:0;font-size:18px;font-weight:600;line-height:1.4}
+.toast .btn{min-height:50px;padding:8px 14px;font-size:18px;background:#fffcf4;border-color:#fffcf4;color:var(--moss)}
+@media(max-width:959px){.toast{right:14px;bottom:calc(92px + env(safe-area-inset-bottom))}}
+/* product page: photos first, like a shop page */
+.pd-g{display:grid;gap:22px}
+@media(min-width:900px){.pd-g{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:start}}
+.pd h1{font-size:clamp(38px,5vw,60px)}
+.pd .uses{margin-top:14px}
+.pg-v{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:8px;background:var(--sage)}
+.pg-v::-webkit-scrollbar{display:none}
+.pg-v figure{position:relative;flex:none;width:100%;margin:0;scroll-snap-align:start}
+.pg-v img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.pg-v figcaption{position:absolute;left:10px;bottom:10px;max-width:calc(100% - 20px);padding:6px 12px;border-radius:6px;background:var(--moss);color:#fff;font-size:17px;font-weight:600;line-height:1.35}
+.pg-t{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:8px}
+.pg-t button{padding:0;border:2px solid transparent;border-radius:8px;overflow:hidden;background:none;cursor:pointer}
+.pg-t button[aria-current]{border-color:var(--copper)}
+.pg-t img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.why{display:grid;gap:30px 26px;margin-top:28px}
+.why img{width:100%;aspect-ratio:20/13;object-fit:cover;border-radius:6px}
+.why h3{margin:14px 0 6px}
+.why p{margin:0;font-size:19px;line-height:1.6}
+@media(min-width:760px){.why{grid-template-columns:repeat(6,minmax(0,1fr))}.why article{grid-column:span 2}.why article:nth-child(-n+2){grid-column:span 3}}
+.cards.one{max-width:460px;margin-top:22px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .card .cod,.cod{margin:4px 0 0;font-size:18px;font-weight:600;color:var(--moss2)}
-.shots-band{padding-block:28px}
-.shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.shots figure{margin:0}
-.shots img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:6px}
-.shots figcaption{margin-top:8px;font-size:18px;line-height:1.4;font-weight:600;color:var(--moss)}
 #mua-hang{scroll-margin-top:72px}
 @media(max-width:699px){
   .phead{padding-top:20px}
@@ -46,7 +76,7 @@
   .prod .cimg{grid-row:1/3;aspect-ratio:1/1;border-radius:6px}
   .prod .tag{align-self:end}
   .prod h3{align-self:start;margin:0}
-  .prod .tx>p,.prod .uses,.prod .rows{grid-column:1/-1}
+  .prod .tx>p,.prod .uses,.prod .buy{grid-column:1/-1}
   .prod .tx>p:not(.cod){margin-top:10px}
   .cards:has(.prod) .ghost .cimg{display:none}
 }
@@ -62,6 +92,13 @@
 .has-cart .dock{grid-template-columns:1fr}
 .has-cart .dock>:not(.dock-cart){display:none}
 .has-cart .dock .dock-cart{display:flex;justify-content:space-between}
+.dock-p{grid-template-columns:auto minmax(0,1.35fr) minmax(0,1fr);gap:8px}
+.dock-p .btn{padding-inline:10px;font-size:17px}
+.dock-p .dock-add,.dock-p .dock-buy{white-space:nowrap}
+.dock-p .dock-add{padding-inline:4px}
+.has-cart .dock-p{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)}
+.has-cart .dock-p .dock-add{display:flex}
+.has-cart .dock-p .dock-cart{flex-direction:column;justify-content:center;gap:0;padding-block:4px}
 /* the cart panel */
 dialog.cart{position:fixed;inset:0 0 0 auto;width:min(100%,560px);height:auto;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#fffcf4;color:var(--ink);overflow:hidden}
 dialog.cart::backdrop{background:rgba(24,31,20,.55)}
@@ -139,4 +176,5 @@ footer.c-pay .ferr{color:#b3261e;font-size:18px;line-height:1.45}
 .c-list .c-pic{width:64px;height:64px}
 .c-fill>h3{margin-top:18px;font-size:23px}
 .cart label{margin-top:8px}
-@media(max-width:360px){.rows button{padding-left:10px;column-gap:8px}.rows .go{min-width:56px}.rows .t{font-size:19px}.m-q span{font-size:16px}}
+@media(max-width:360px){.b-go .btn{font-size:17px}.dock-p .btn{font-size:15px;padding-inline:4px}.dock-p>a.line{padding-inline:8px}.b-go svg{display:none}.m-q span{font-size:16px}.buy fieldset{gap:6px}.buy label small{font-size:15px;letter-spacing:-.02em}}
+@media(max-width:420px){.big .buy fieldset{gap:5px}.big .buy label small{font-size:14px}.big .b-go svg{display:none}.big .b-go .btn{font-size:16px}.big .dock-p .btn{font-size:15px;padding-inline:4px}.big .dock-p>a.line{padding-inline:8px}.big .buy label small{letter-spacing:-.02em}}
