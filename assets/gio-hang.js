@@ -96,11 +96,37 @@
   addEventListener('pageshow', e => { if (e.persisted) { load(); draw(); } });
 
   document.addEventListener('click', e => {
-    const b = e.target.closest('[data-cart],[data-set]'); if (!b) return;
+    const b = e.target.closest('[data-cart],[data-act]'); if (!b) return;
     const d = b.dataset;
-    if ('cart' in d) { e.preventDefault(); open(); }
-    else { const [k, n] = d.set.split(':'); set(k, +n); open(); }
+    if ('cart' in d) { e.preventDefault(); hush(); open(); return; }
+    // The phone bar names its product; a button inside a buy box takes the box it sits in.
+    const box = d.for ? $(`.buy[data-k="${d.for}"]`) : b.closest('.buy'), k = box.dataset.k, n = picked(box);
+    if (d.act === 'buy') { hush(); set(k, n); open(); } else put(k, n);
   });
+
+  // Buy box: pick 1, 2 or 3 boxes, then "Thêm vào giỏ" stays on the page and "Mua ngay" opens the cart.
+  const picked = box => +$('input:checked', box).value;
+  const price = box => {
+    const c = C[box.dataset.k], n = picked(box), sum = c.prices[n - 1], save = c.prices[0] * n - sum;
+    const off = [save && 'Tiết kiệm ' + vnd(save), c.gift && n >= c.gift[0] && c.gift[1].toLowerCase()].filter(Boolean).join(', ');
+    $('[data-now]', box).textContent = vnd(sum);
+    $('[data-was]', box).textContent = vnd(sum + save); $('[data-was]', box).hidden = !save;
+    $('[data-off]', box).textContent = off; $('[data-off]', box).hidden = !off;
+  };
+  $$('.buy').forEach(box => { price(box); box.addEventListener('change', () => price(box)); });
+
+  const toast = document.createElement('div');
+  toast.className = 'toast'; toast.innerHTML = '<p role="status"></p><a class="btn" href="#gio-hang" data-cart>Xem giỏ</a>';
+  document.body.append(toast);
+  let timer;
+  const hush = () => { clearTimeout(timer); toast.classList.remove('on'); };
+  function put(k, n) {
+    const had = cart[k] || 0, got = Math.min(MAX, had + n) - had;
+    set(k, had + n);
+    $('p', toast).textContent = got ? `Đã thêm ${got} hộp ${C[k].name} vào giỏ.${got < n ? ' Mỗi loại đặt tối đa 10 hộp.' : ''}`
+      : `Giỏ đã có 10 hộp ${C[k].name}. Cần nhiều hơn, bà con gọi 0384 176 477.`;
+    toast.classList.add('on'); clearTimeout(timer); timer = setTimeout(hush, 7000);
+  }
   $('#c-list').addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return;
     const k = b.closest('li').dataset.k, d = b.dataset.d;
