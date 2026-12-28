@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;1,500;1,600&family=Dancing+Script:wght@600&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css?v=6">
-<link rel="stylesheet" href="assets/gio-hang.css?v=2">
+<link rel="stylesheet" href="assets/gio-hang.css?v=3">
 <script>try{if(localStorage.fs==="1")document.documentElement.classList.add("big")}catch(e){}</script>
 </head>
 <body>
@@ -45,22 +45,12 @@
       <p class="kindline">Thực phẩm bổ sung</p>
       <p class="lead" style="margin-top:12px">Bột protein thực vật, pha một ly là có bữa phụ:</p>
       <ul class="uses"><li>11 g protein mỗi gói 30 g</li><li>Đạm từ đậu Hà Lan, đậu gà và các loại hạt</li><li>Có chất xơ hòa tan, vitamin, khoáng chất</li><li>Pha nước ấm, khuấy đều là uống</li></ul>
-      <p class="price big"><b>245.000đ</b> một hộp</p><p class="deal">Từ 2 hộp: 215.000đ mỗi hộp. Mua 3 hộp tặng 1 bình lắc. Miễn phí giao hàng.</p>
-      <div class="buy2"><button class="btn line" type="button" data-add="nutein" aria-label="Thêm Nutein vào giỏ">Thêm vào giỏ</button><button class="btn" type="button" data-buy="nutein" aria-label="Mua ngay Nutein">Mua ngay</button></div>
+      <div class="rows" id="dat-hang"><button type="button" data-set="nutein:1"><span class="q"><b>1 hộp</b></span><span class="t">245.000đ</span><span class="go">Mua<span class="sr"> Nutein</span></span></button><button type="button" data-set="nutein:2"><span class="q"><b>2 hộp</b><small>Tiết kiệm 60.000đ</small></span><span class="t">430.000đ</span><span class="go">Mua<span class="sr"> Nutein</span></span></button><button type="button" data-set="nutein:3"><span class="q"><b>3 hộp</b><small>Tiết kiệm 90.000đ, tặng 1 bình lắc</small></span><span class="t">645.000đ</span><span class="go">Mua<span class="sr"> Nutein</span></span></button></div><p class="cod">Miễn phí giao hàng, nhận hàng mới trả tiền.</p>
     </div>
     <div class="ph plain" style="aspect-ratio:1/1"><img src="img/nutein/ly.jpg" alt="Nutein"></div>
   </div>
 </section>
-<section class="band paper" id="gia">
-  <div class="wrap">
-    <h2>Chọn số hộp.</h2>
-    <p class="lead">Bấm Mua ngay, điền địa chỉ là xong. Nhận hàng mới trả tiền.</p>
-    <div style="margin-top:28px"><div class="pcards" id="dat-hang"><article class="card"><div class="cimg"><img src="img/nutein/hop.jpg" alt="1 hộp Nutein" loading="lazy"></div><div class="tx"><h3>1 hộp</h3><p>Mua lẻ, 20 gói</p><p class="deal"></p>
-<div class="pr"><b>245.000đ</b><button class="btn" type="button" data-set="nutein:1" aria-label="Mua 1 hộp Nutein">Mua ngay</button></div></div></article><article class="card"><div class="cimg"><img src="img/nutein/hop-goi.jpg" alt="2 hộp Nutein" loading="lazy"></div><div class="tx"><h3>2 hộp</h3><p>215.000đ mỗi hộp</p><p class="deal">Tiết kiệm 60.000đ.</p>
-<div class="pr"><b>430.000đ</b><button class="btn" type="button" data-set="nutein:2" aria-label="Mua 2 hộp Nutein">Mua ngay</button></div></div></article><article class="card"><div class="cimg"><img src="img/nutein/3-hop-binh-lac.jpg" alt="3 hộp Nutein" loading="lazy"></div><div class="tx"><h3>3 hộp</h3><p>215.000đ mỗi hộp</p><p class="deal">Tiết kiệm 90.000đ. Tặng 1 bình lắc.</p>
-<div class="pr"><b>645.000đ</b><button class="btn" type="button" data-set="nutein:3" aria-label="Mua 3 hộp Nutein">Mua ngay</button></div></div></article></div></div>
-  </div>
-</section>
+<section class="band paper shots-band"><div class="wrap shots"><figure><img src="img/nutein/hop-goi.jpg" alt="" loading="lazy"><figcaption>Mỗi hộp có 20 gói</figcaption></figure><figure><img src="img/nutein/3-hop-binh-lac.jpg" alt="" loading="lazy"><figcaption>Mua 3 hộp tặng 1 bình lắc</figcaption></figure></div></section>
 <section class="band">
   <div class="wrap article" style="margin:0 auto">
     <h2 style="margin-top:0">Về sản phẩm</h2><p>Nutein là thực phẩm bổ sung dạng bột protein. Đạm lấy từ đậu Hà Lan, đậu gà, kết hợp hạnh nhân, óc chó, macca, chất xơ hòa tan, vitamin và khoáng chất.</p><p>Hợp với người lớn tuổi ăn uống chưa đủ chất, người bận rộn cần bữa phụ nhanh, người tập luyện thể thao và người muốn thêm đạm vào bữa ăn hằng ngày.</p>
@@ -91,15 +81,16 @@
   </div>
 </footer>
 <div class="dock">
-  <a class="btn line" href="tel:0384176477">Gọi điện</a>
-  <a class="btn" href="https://zalo.me/0384176477" target="_blank" rel="noopener">Nhắn Zalo</a>
-  <a class="btn dock-cart" href="#gio-hang" data-cart><span>Giỏ hàng (<span data-count></span>)</span><b data-sum></b></a>
+  <a class="btn line" href="tel:0384176477">Gọi</a>
+  <a class="btn line" href="https://zalo.me/0384176477" target="_blank" rel="noopener">Zalo</a>
+  <a class="btn dock-buy" href="#gio-hang" data-cart>Mua hàng</a>
+  <a class="btn dock-cart" href="#gio-hang" data-cart><span>Đặt hàng (<span data-count></span> hộp)</span><b data-sum></b></a>
 </div>
 <dialog class="cart" id="cart" aria-labelledby="cart-h">
 <form id="cart-form" data-url="https://script.google.com/macros/s/AKfycbzuxfjW-rcUp-8TIySIGT43UkbIXiTR7RqtU8HRyA84Tzg65ZkBuPVd4tU7YIjW74jH/exec" novalidate>
   <header class="c-top"><h2 id="cart-h" tabindex="-1">Giỏ hàng</h2><button class="c-x" type="button" data-close>Đóng ✕</button></header>
   <div class="c-empty" id="c-empty">
-    <p>Giỏ hàng đang trống. Bà con bấm vào món muốn mua:</p>
+    <p>Bà con bấm số hộp muốn mua:</p>
   </div>
   <ul class="c-list" id="c-list"></ul>
   <div class="c-more" id="c-more"></div>
@@ -107,13 +98,13 @@
   <div class="c-fill" id="c-fill">
     <h3>Giao hàng cho ai?</h3>
     <label for="f-name">Họ và tên</label>
-    <input id="f-name" name="name" autocomplete="name" required maxlength="80" aria-describedby="e-name">
+    <input id="f-name" name="name" autocomplete="name" enterkeyhint="next" required maxlength="80" aria-describedby="e-name">
     <p class="ferr" id="e-name"></p>
     <label for="f-phone">Số điện thoại</label>
-    <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required maxlength="16" aria-describedby="e-phone">
+    <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" enterkeyhint="next" required maxlength="16" aria-describedby="e-phone">
     <p class="ferr" id="e-phone"></p>
     <label for="f-addr">Địa chỉ nhận hàng</label>
-    <textarea id="f-addr" name="address" rows="2" autocomplete="street-address" required maxlength="300" placeholder="Số nhà, đường, phường/xã, tỉnh/thành" aria-describedby="e-address"></textarea>
+    <textarea id="f-addr" name="address" rows="2" autocomplete="street-address" enterkeyhint="done" required maxlength="300" placeholder="Số nhà, đường, phường/xã, tỉnh/thành" aria-describedby="e-address"></textarea>
     <p class="ferr" id="e-address"></p>
     <details class="c-note"><summary>Thêm ghi chú</summary><input name="note" maxlength="200" aria-label="Ghi chú" placeholder="Ví dụ: gọi trước khi giao"></details>
     <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
@@ -140,9 +131,8 @@
   </div>
 </form>
 </dialog>
-<p class="toast" id="toast" role="status"></p>
 <script type="application/json" id="catalog">{"tra": {"name": "Trà Ngũ Vị Thảo", "kind": "Trà túi lọc, hộp 90 g (30 gói)", "img": "img/box.jpg", "url": "tra-ngu-vi-thao.html", "prices": [95000, 175000, 239000, 319000, 399000, 478000, 559000, 639000, 717000, 799000], "gift": null, "nudge": {"1": "Lấy 3 hộp chỉ 239.000đ, tiết kiệm 46.000đ", "2": "Thêm 1 hộp thành 3 hộp, tiết kiệm 46.000đ"}, "to": 3}, "nutein": {"name": "Nutein", "kind": "Thực phẩm bổ sung, hộp 600 g (20 gói)", "img": "img/nutein/hop.jpg", "url": "nutein.html", "prices": [245000, 430000, 645000, 860000, 1075000, 1290000, 1505000, 1720000, 1935000, 2150000], "gift": [3, "Tặng 1 bình lắc"], "nudge": {"1": "Lấy 2 hộp, mỗi hộp chỉ còn 215.000đ", "2": "Lấy 3 hộp, được tặng 1 bình lắc"}, "to": 0}}</script>
 <script src="assets/site.js?v=6"></script>
-<script src="assets/gio-hang.js?v=3"></script>
+<script src="assets/gio-hang.js?v=4"></script>
 </body>
 </html>
