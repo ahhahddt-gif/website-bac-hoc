@@ -50,6 +50,14 @@
       <div class="m-q">${[1, 2, 3].map(n => `<button type="button" data-more="${k}:${n}" aria-label="Thêm ${n} hộp ${c.name}, ${vnd(c.prices[n - 1])}"><b>${n} hộp</b><span>${vnd(c.prices[n - 1])}</span></button>`).join('')}</div>
       ${c.gift ? `<small class="m-g">Mua ${c.gift[0]} hộp: ${c.gift[1].toLowerCase()}</small>` : ''}</div>`;
     }).join('');
+    if (count && $('#c-more').innerHTML) $('#c-more').insertAdjacentHTML('afterbegin', '<h3>Mua thêm, giao chung một lần</h3>');
+    // On a product card the add button turns into - n + once that product is in the cart.
+    $$('.buy.mini').forEach(box => {
+      const n = cart[box.dataset.k] || 0, step = $('.step', box), had = step.contains(document.activeElement);
+      $('[data-act=add]', box).hidden = n > 0; step.hidden = !n;
+      $('[data-n]', step).textContent = n; $('[data-step="1"]', step).disabled = n >= MAX;
+      if (!n && had) $('[data-act=add]', box).focus({preventScroll: true});
+    });
     $('#cart-h').textContent = count ? 'Giỏ hàng' : 'Mua hàng';
 
     $('#c-empty').classList.toggle('is-off', count > 0);
@@ -96,16 +104,20 @@
   addEventListener('pageshow', e => { if (e.persisted) { load(); draw(); } });
 
   document.addEventListener('click', e => {
-    const b = e.target.closest('[data-cart],[data-act]'); if (!b) return;
+    const b = e.target.closest('[data-cart],[data-act],[data-step]'); if (!b) return;
     const d = b.dataset;
     if ('cart' in d) { e.preventDefault(); hush(); open(); return; }
     // The phone bar names its product; a button inside a buy box takes the box it sits in.
     const box = d.for ? $(`.buy[data-k="${d.for}"]`) : b.closest('.buy'), k = box.dataset.k, n = picked(box);
-    if (d.act === 'buy') { hush(); set(k, n); open(); } else put(k, n);
+    if (d.step) { hush(); set(k, (cart[k] || 0) + +d.step); return; }
+    // "Mua ngay" on a card keeps the number of boxes already in the cart.
+    if (d.act === 'buy') { hush(); set(k, box.matches('.mini') ? cart[k] || 1 : n); open(); return; }
+    put(k, n);
+    if (b.hidden) $('[data-step="1"]', box).focus({preventScroll: true});
   });
 
   // Buy box: pick 1, 2 or 3 boxes, then "Thêm vào giỏ" stays on the page and "Mua ngay" opens the cart.
-  const picked = box => +$('input:checked', box).value;
+  const picked = box => +($('input:checked', box) || {value: 1}).value;
   const price = box => {
     const c = C[box.dataset.k], n = picked(box), sum = c.prices[n - 1], save = c.prices[0] * n - sum;
     const off = [save && 'Tiết kiệm ' + vnd(save), c.gift && n >= c.gift[0] && c.gift[1].toLowerCase()].filter(Boolean).join(', ');
@@ -113,7 +125,7 @@
     $('[data-was]', box).textContent = vnd(sum + save); $('[data-was]', box).hidden = !save;
     $('[data-off]', box).textContent = off; $('[data-off]', box).hidden = !off;
   };
-  $$('.buy').forEach(box => { price(box); box.addEventListener('change', () => price(box)); });
+  $$('.buy:not(.mini)').forEach(box => { price(box); box.addEventListener('change', () => price(box)); });
 
   const toast = document.createElement('div');
   toast.className = 'toast'; toast.innerHTML = '<p role="status"></p><a class="btn" href="#gio-hang" data-cart>Xem giỏ</a>';
