@@ -7,7 +7,7 @@
 @media(max-width:420px){.top .in{padding-inline:12px;gap:8px}.top .brand{font-size:22px;gap:8px}.top .brand img{width:42px;height:42px}.menu-btn{padding:8px 11px}.fs-btn{min-width:46px;padding:0 8px}}
 @media(min-width:960px) and (max-width:1180px){.cart-btn .ct,.fs-btn .fs-t{display:none}.nav a{padding-inline:10px;white-space:nowrap}.top .brand{white-space:nowrap}}
 /* product cards */
-.cards:has(.prod){grid-template-columns:repeat(auto-fill,minmax(min(100%,17em),1fr))}
+.cards:has(.prod){grid-template-columns:repeat(auto-fit,minmax(min(100%,25em),1fr))}
 .prod h3 a{text-decoration:none}
 .prod .cimg{display:block;text-decoration:none}
 .noimg{display:grid;place-items:center;width:100%;height:100%;background:var(--sage);color:var(--moss);font-family:"Lora",serif;font-weight:600;font-size:clamp(34px,5vw,52px)}
@@ -65,7 +65,7 @@
 .why p{margin:0;font-size:19px;line-height:1.6}
 @media(min-width:760px){.why{grid-template-columns:repeat(6,minmax(0,1fr))}.why article{grid-column:span 2}.why article:nth-child(-n+2){grid-column:span 3}}
 @media(min-width:760px){.why.six article:nth-child(n){grid-column:span 2}}
-.cards.one{max-width:460px;margin-top:22px}
+.cards.one{max-width:640px;margin-top:22px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .card .cod,.cod{margin:4px 0 0;font-size:18px;font-weight:600;color:var(--moss2)}
 #mua-hang{scroll-margin-top:72px}
@@ -75,14 +75,6 @@
   .phead .uses{font-size:19px;gap:3px}
   .phead .lead{margin-top:6px!important}
   #mua-hang{padding-block:32px}
-  .cards:has(.prod) .prod{display:grid;grid-template-columns:104px minmax(0,1fr);column-gap:14px;padding:14px;align-items:center}
-  .prod .tx{display:contents}
-  .prod .cimg{grid-row:1/3;aspect-ratio:1/1;border-radius:6px}
-  .prod .tag{align-self:end}
-  .prod h3{align-self:start;margin:0}
-  .prod .tx>p,.prod .uses,.prod .whybuy,.prod .buy{grid-column:1/-1}
-  .prod .tx>p:not(.cod){margin-top:10px}
-  .cards:has(.prod) .ghost .cimg{display:none}
 }
 .kindline{margin:10px 0 0;font-weight:600;color:var(--copper)}
 .herbs{margin-top:24px}
@@ -100,9 +92,9 @@
 .dock-p .btn{padding-inline:10px;font-size:17px}
 .dock-p .dock-add,.dock-p .dock-buy{white-space:nowrap}
 .dock-p .dock-add{padding-inline:4px}
-.has-cart .dock-p{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)}
-.has-cart .dock-p .dock-add{display:flex}
-.has-cart .dock-p .dock-cart{flex-direction:column;justify-content:center;gap:0;padding-block:4px}
+.has-cart .dock-p{grid-template-columns:auto minmax(0,1.35fr) minmax(0,1fr)}
+.has-cart .dock-p>:not(.dock-cart){display:inline-flex}
+.has-cart .dock-p .dock-cart{display:none}
 /* the cart panel */
 dialog.cart{position:fixed;inset:0 0 0 auto;width:min(100%,560px);height:auto;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#fffcf4;color:var(--ink);overflow:hidden}
 dialog.cart::backdrop{background:rgba(24,31,20,.55)}
@@ -182,3 +174,66 @@ footer.c-pay .ferr{color:#b3261e;font-size:18px;line-height:1.45}
 .cart label{margin-top:8px}
 @media(max-width:360px){.b-go .btn{font-size:17px}.dock-p .btn{font-size:15px;padding-inline:4px}.dock-p>a.line{padding-inline:8px}.b-go svg{display:none}.m-q span{font-size:16px}.buy fieldset{gap:6px}.buy label small{font-size:15px;letter-spacing:-.02em}}
 @media(max-width:420px){.big .buy fieldset{gap:5px}.big .buy label small{font-size:14px}.big .b-go svg{display:none}.big .b-go .btn{font-size:16px}.big .dock-p .btn{font-size:15px;padding-inline:4px}.big .dock-p>a.line{padding-inline:8px}.big .buy label small{letter-spacing:-.02em}}
+
+/* product card, like a shop list: photo, price, then two buttons, all in one glance */
+.card.prod{display:grid;grid-template-columns:200px minmax(0,1fr);grid-template-rows:auto 1fr auto;column-gap:18px;padding:16px}
+.card.prod .cimg{grid-row:1/3;aspect-ratio:1/1;align-self:start;border-radius:6px}
+.card.prod .tx{display:block;padding:0}
+.card.prod h3{margin:0}
+.card.prod .b-pr{margin-top:4px}
+.card.prod .b-pr b{font-size:30px}
+.card.prod .b-pr span{font-size:18px;color:var(--soft)}
+.card.prod .deal{margin:2px 0 0;font-size:18px;font-weight:600;line-height:1.4;color:var(--copper)}
+.card.prod .sum{margin:10px 0 0;font-size:18px;line-height:1.5;color:var(--ink)}
+.buy.mini{grid-column:1/-1;margin-top:0;padding-top:14px;max-width:none}
+.mini .b-go{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+.mini .b-go .btn{min-height:56px}
+.mini .step{grid-template-columns:1fr 1fr 1fr;border-color:var(--copper)}
+.mini .step button{height:52px}
+.cards:has(.prod) .ghost{grid-column:1/-1}
+/* the product page opens on photo, price, number of boxes and the buttons */
+.pd.phead{padding-top:24px}
+.pd h1{font-size:clamp(34px,3.6vw,46px)}
+.pd .kindline{margin-top:4px}
+.buy.b-top{margin-top:0;padding-top:12px}
+.buy.b-top+.cod{margin-top:12px}
+.u-h{margin:22px 0 0;padding-top:18px;border-top:1px solid var(--line);font-size:24px;line-height:1.35}
+.pd .uses{margin-top:10px;font-size:20px;gap:6px}
+.ph-s{padding-block:28px 20px}
+.ph-s h1{font-size:clamp(32px,4vw,48px)}
+/* home: a short greeting, products right under it */
+.hero-s{padding-block:22px 18px}
+.hero-s h1{font-size:clamp(33px,4vw,52px)}
+.hero-s .lead{margin-top:8px;max-width:none}
+.hero-s .row{margin-top:12px}
+.hero-s .photo img{aspect-ratio:16/9;object-position:50% 34%}
+.hero-s+#mua-hang{padding-top:18px}
+.hero-s+#mua-hang .head-row h2{font-size:clamp(26px,2.6vw,34px)}
+#mua-hang .cards{margin-top:12px}
+.c-more>h3{margin:22px 0 0;font-size:23px}
+@media(min-width:900px){.hero-s .eyebrow{display:none}.hero-s .h3grid{grid-template-columns:minmax(0,1fr) 340px}.hero-s .photo figcaption{display:none}.hero-s .photo{padding-bottom:12px}}
+@media(max-width:899px){
+  .hero-s .h3grid{grid-template-columns:minmax(0,1fr) 116px;gap:14px}
+  .hero-s .h3grid>div{display:contents}
+  .hero-s .eyebrow,.hero-s .lead,.hero-s .row,.hero-s .photo figcaption,.hero-s+#mua-hang .more-link{display:none}
+  .hero-s h1{align-self:center}
+  .hero-s .photo{grid-area:1/2;width:116px;padding:5px;margin:0}
+  .hero-s .photo img{aspect-ratio:4/5}
+  .hero-s .lead,.hero-s .row{grid-column:1/-1;margin:0}
+}
+/* the bar at the bottom of the phone already holds both buttons */
+@media(max-width:959px){.buy.b-top .b-go{display:none}}
+@media(max-width:699px){
+  .pd.phead{padding-top:12px}
+  .pd-g{gap:12px}
+  .pg-t{margin-top:6px;gap:6px}
+  .pg-t img{aspect-ratio:16/9}
+  .hero-s{padding-block:16px 12px}
+  .hero-s+#mua-hang{padding-top:14px}
+  .card.prod{grid-template-columns:116px minmax(0,1fr);grid-template-rows:auto;column-gap:14px;padding:12px}
+  .card.prod .cimg{grid-row:1}
+  .card.prod h3{font-size:22px}
+  .card.prod .b-pr b{font-size:26px}
+  .card.prod .sum{grid-column:1/-1}
+  .ph-s{padding-block:14px 12px}
+}
