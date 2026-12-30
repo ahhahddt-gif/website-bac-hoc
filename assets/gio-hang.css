@@ -10,7 +10,7 @@
 .cards:has(.prod){grid-template-columns:repeat(auto-fit,minmax(min(100%,25em),1fr))}
 .prod h3 a{text-decoration:none}
 .prod .cimg{display:block;text-decoration:none}
-.noimg{display:grid;place-items:center;width:100%;height:100%;background:var(--sage);color:var(--moss);font-family:"Paytone One",sans-serif;font-weight:600;font-size:clamp(34px,5vw,52px)}
+.noimg{display:grid;place-items:center;width:100%;height:100%;background:var(--sage);color:var(--moss);font-family:"Noto Serif Display",serif;font-weight:600;font-size:clamp(34px,5vw,52px)}
 .uses{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:4px;font-size:19px;line-height:1.5}
 .uses li{position:relative;padding-left:28px}
 .uses li::before{content:"";position:absolute;left:3px;top:.38em;width:14px;height:7px;border-left:3px solid var(--moss2);border-bottom:3px solid var(--moss2);transform:rotate(-45deg)}
@@ -117,7 +117,7 @@ dialog.cart[open]{animation:cart-in 220ms cubic-bezier(.23,1,.32,1)}
 .c-line s{display:block;font-weight:400;font-size:17px;color:var(--soft)}
 .c-ctl{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:6px}
 .step{flex:none;display:inline-grid;grid-template-columns:50px 50px 50px;border:2px solid var(--line);border-radius:10px;overflow:hidden;background:#fff;text-align:center;align-items:center;font-weight:700;font-size:21px}
-.step button{height:48px;border:0;background:var(--sage);color:var(--moss);font:700 26px/1 "Sarabun",sans-serif;cursor:pointer}
+.step button{height:48px;border:0;background:var(--sage);color:var(--moss);font:700 26px/1 "Hanken Grotesk",sans-serif;cursor:pointer}
 .step button:disabled{opacity:.4;cursor:default}
 .c-del{min-height:48px;padding:0 6px;border:0;background:none;color:var(--soft);font:inherit;font-size:18px;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
 .nudge{grid-column:1/-1;min-height:52px;margin-top:8px;padding:10px 14px;border:2px dashed var(--copper);border-radius:10px;background:#fff6d1;color:var(--copper-h);font:inherit;font-weight:700;font-size:18px;line-height:1.35;text-align:left;cursor:pointer}

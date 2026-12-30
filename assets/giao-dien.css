@@ -1,21 +1,18 @@
 /* chữ đặt sẵn trên web, không tải từ Google */
-@font-face{font-family: 'Paytone One';font-style: normal;font-weight: 400;font-display: swap;src: url(fonts/paytone-one-400-vietnamese.woff2) format('woff2');unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;}
-@font-face{font-family: 'Paytone One';font-style: normal;font-weight: 400;font-display: swap;src: url(fonts/paytone-one-400-latin.woff2) format('woff2');unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
-@font-face{font-family: 'Sarabun';font-style: normal;font-weight: 400;font-display: swap;src: url(fonts/sarabun-400-vietnamese.woff2) format('woff2');unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;}
-@font-face{font-family: 'Sarabun';font-style: normal;font-weight: 400;font-display: swap;src: url(fonts/sarabun-400-latin.woff2) format('woff2');unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
-@font-face{font-family: 'Sarabun';font-style: normal;font-weight: 600;font-display: swap;src: url(fonts/sarabun-600-vietnamese.woff2) format('woff2');unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;}
-@font-face{font-family: 'Sarabun';font-style: normal;font-weight: 600;font-display: swap;src: url(fonts/sarabun-600-latin.woff2) format('woff2');unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
-@font-face{font-family: 'Sarabun';font-style: normal;font-weight: 700;font-display: swap;src: url(fonts/sarabun-700-vietnamese.woff2) format('woff2');unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;}
-@font-face{font-family: 'Sarabun';font-style: normal;font-weight: 700;font-display: swap;src: url(fonts/sarabun-700-latin.woff2) format('woff2');unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family:'Noto Serif Display';font-style:normal;font-weight:100 900;font-stretch:62.5% 100%;font-display:swap;src:url(fonts/noto-serif-display-vietnamese.woff2) format('woff2');unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB}
+@font-face{font-family:'Noto Serif Display';font-style:normal;font-weight:100 900;font-stretch:62.5% 100%;font-display:swap;src:url(fonts/noto-serif-display-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Hanken Grotesk';font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/hanken-grotesk-vietnamese.woff2) format('woff2');unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB}
+@font-face{font-family:'Hanken Grotesk';font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/hanken-grotesk-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
 /* ===== v6: màu lấy từ hộp trà (vàng bơ, xanh lá đậm, đỏ của chữ "Bác Học"), chữ tiêu đề Paytone One, không còn hàng ô giống nhau ===== */
 :root{--bg:#fff;--paper:#fff;--sage:#fff3c2;--line:#d5dccd;--ink:#16261a;--soft:#3d4b40;--moss:#0f4a2a;--moss2:#1f6e3c;--cream:#fff;--copper:#bf2417;--copper-h:#981a10;--sun:#ffdf6b;--blank:#fff1cf}
 html{font-synthesis:none}
 body{background:var(--bg);line-height:1.65}
-h1,h2,.brand,.bigtel,footer .tel,.needs b,.topics b,.steps li::before,.noimg{font-family:"Paytone One",sans-serif;font-weight:400;letter-spacing:0;line-height:1.22}
+h1,h2,.brand,.bigtel,footer .tel,.needs b,.topics b,.steps li::before,.noimg{font-family:"Noto Serif Display",serif;font-weight:400;letter-spacing:0;line-height:1.22}
 h1{font-size:clamp(36px,5vw,60px)}
 h2{font-size:clamp(29px,3.6vw,42px)}
-h3,.way b,.qt b,.pair b,.fok b{font-family:"Sarabun",sans-serif;font-weight:700;line-height:1.3}
-.b-pr b,.c-go p b,.total b{font-family:"Paytone One",sans-serif;font-weight:400}
+h3,.way b,.qt b,.pair b,.fok b{font-family:"Hanken Grotesk",sans-serif;font-weight:700;line-height:1.3}
+.b-pr b,.c-go p b,.total b{font-family:"Noto Serif Display",serif;font-weight:400}
 .band{padding-block:clamp(44px,6vw,84px)}
 .lead{line-height:1.55}
 .more-link{color:var(--moss2);font-size:20px}
@@ -23,7 +20,7 @@ h3,.way b,.qt b,.pair b,.fok b{font-family:"Sarabun",sans-serif;font-weight:700;
 /* đầu trang */
 .top{background:#fff;backdrop-filter:none;-webkit-backdrop-filter:none}
 .nav a[aria-current]{box-shadow:inset 0 -4px 0 var(--sun)}
-.fs-btn{font-family:"Sarabun",sans-serif}
+.fs-btn{font-family:"Hanken Grotesk",sans-serif}
 .cn{border-color:#fff}
 /* nền vàng, thẻ trắng không viền */
 .paper{background:var(--sage);border:0}
@@ -115,3 +112,167 @@ footer{background:var(--moss)}
 .doc small{grid-row:3;padding:4px 0 0}
 @media(max-width:560px){.band .doc{grid-template-columns:88px minmax(0,1fr)!important;column-gap:14px}.doc span{font-size:19px}}
 @media(max-width:380px){.big .card.prod .b-pr b{font-size:21px}}
+/* ===== v8: mực xanh lá trên giấy trắng, men ngọc, vàng nghệ. Tiêu đề chữ có chân nén hẹp, chữ đọc Hanken Grotesk.
+   Hình lá, củ là bản khắc gỗ vẽ lại từ ảnh thật; tên Bác Học lấy nét chữ của logo ===== */
+:root{--ink:#17372a;--soft:#3f5447;--moss:#17372a;--moss2:#2c6045;--men:#e3ebdc;--sage:#e3ebdc;--line:#c6d2bf;--nghe:#f5b932;--sun:#f5b932;--copper:#17372a;--copper-h:#0d2419;--bg:#fff;--paper:#fff;--cream:#fff;--ease:cubic-bezier(.2,.8,.2,1);--se:"Noto Serif Display",serif}
+@view-transition{navigation:auto}
+body{color:var(--ink);letter-spacing:-.003em}
+h1,h2,.bigtel,footer .tel,.topics b,.steps li::before,.b-pr b,.c-go p b,.total b,.letter .sign,.needs b{font-family:var(--se);font-stretch:72%;font-weight:560;letter-spacing:-.012em;font-variant-numeric:lining-nums}
+h1{font-size:clamp(44px,6vw,86px);line-height:1.1;font-weight:500}
+h2{font-size:clamp(37px,4.5vw,64px);line-height:1.12;font-weight:500}
+h3,.way b,.qt b,.pair b,.fok b{font-weight:650;letter-spacing:-.01em}
+.band{padding-block:clamp(56px,7.5vw,116px)}
+.wrap{max-width:1280px}
+.lead{color:var(--soft);line-height:1.5}
+.more-link{color:var(--ink);font-weight:600;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:6px}
+/* nút: viên dài, viền mực mảnh; nút mua màu vàng nghệ */
+.btn,.b-go .btn,.toast .btn{border-radius:99px;border:1.5px solid var(--ink);background:var(--nghe);color:var(--ink);font-weight:600;letter-spacing:-.005em;transition:background-color .25s,color .25s,transform .16s}
+.btn:hover{background:var(--ink);border-color:var(--ink);color:#fff}
+.btn.line,.b-go .btn.line,.dock .dock-add,.galnav .btn{background:transparent;color:var(--ink);border-color:var(--ink)}
+.btn.line:hover,.b-go .btn.line:hover,.galnav .btn:hover{background:var(--ink);color:#fff}
+.b-go svg{display:none}
+.dock .btn.line{background:#fff}
+/* đầu trang */
+.top{border-bottom:0}
+.top .in{padding-block:8px}
+.top .brand img{width:auto;height:62px;border:0;border-radius:0;background:none;object-fit:contain}
+.nav a:hover{background:none;text-decoration:underline;text-underline-offset:7px;text-decoration-thickness:1.5px}
+.nav a[aria-current]{box-shadow:none;text-decoration:underline;text-underline-offset:7px;text-decoration-thickness:1.5px;font-weight:600}
+.cart-btn,.fs-btn,.menu-btn{border-radius:99px;border:1.5px solid var(--ink);background:#fff;color:var(--ink);font-weight:600}
+.cart-btn{background:var(--ink);color:#fff}
+.cart-btn svg{display:none}.cart-btn{padding-inline:18px}
+.cn{background:var(--nghe);color:var(--ink);border-color:#fff}
+@media(max-width:959px){.cart-btn .ct{display:inline;font-size:17px}.cart-btn{padding-inline:14px}.top .brand img{height:54px;width:auto}.nav{border-radius:0}}
+@media(max-width:420px){.top .brand img{height:48px;width:auto}.menu-btn{font-size:17px}.fs-btn{font-size:18px}}
+/* màn hình đầu: ảnh thật của Bác, mảng mực xanh */
+.hz{display:grid;background:var(--ink);color:#fff;overflow:hidden}
+.hz-p{overflow:hidden}
+.hz-p img{width:100%;height:100%;object-fit:cover;object-position:50% 62%}
+.hz-t{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(28px,4.6vw,76px) max(5vw,20px)}
+.hz h1{font-size:clamp(43px,6.7vw,112px);line-height:1.06;max-width:8.6em}
+.hz .lead{color:#dfe8da;margin:18px 0 0;max-width:27em}
+.hz .btn{border-color:var(--nghe)}.hz .btn:hover{background:#fff;border-color:#fff;color:var(--ink)}
+.hz .btn.line{border-color:#fff;color:#fff}.hz .btn.line:hover{background:#fff;color:var(--ink)}
+.hz-l{position:absolute;z-index:-1;right:-13%;top:-14%;width:66%;max-width:none;opacity:.13;rotate:24deg}
+@media(min-width:900px){.hz{grid-template-columns:minmax(0,1.28fr) minmax(0,1fr);height:clamp(560px,calc(100svh - 78px),900px)}.hz-p{order:2}}
+@media(max-width:899px){.hz-p{height:min(50svh,96vw)}.hz-p img{object-position:50% 70%}.hz .row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}.hz .btn{padding-inline:8px}.hz .lead{display:none}.hz-t{padding-top:24px}}
+@media(prefers-reduced-motion:no-preference){
+.hz-p img{animation:zoom 1.6s var(--ease) both}@keyframes zoom{from{transform:scale(1.09)}}
+.hz h1,.hz .lead,.hz .row{animation:rise .9s var(--ease) both}.hz .lead{animation-delay:.1s}.hz .row{animation-delay:.18s}@keyframes rise{from{opacity:0;translate:0 26px}}
+@supports(animation-timeline:view()){.ph-i,.ail-h img,.hz-l{animation:turn linear both;animation-timeline:view()}@keyframes turn{from{transform:rotate(-9deg)}to{transform:rotate(9deg)}}}}
+/* sản phẩm: ảnh lớn trên nền màu, tên và giá cùng hàng, nút mua, rồi mới tới lời tả */
+#mua-hang{background:#fff!important}
+.cards:has(.prod){gap:clamp(36px,5vw,40px) clamp(20px,2.6vw,40px)}
+.band .card.prod,.band:not(.paper) .card.prod{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto 1fr;background:none;border:0;border-radius:0;padding:0;overflow:visible;color:var(--ink)}
+.card.prod .cimg{order:0;grid-row:auto;grid-column:1;display:grid;place-items:center;aspect-ratio:1/.86;border-radius:22px;overflow:hidden;background:var(--men)}
+.p-nutein .cimg{background:#f9dfa3}
+.card.prod .cimg img{width:auto;height:auto;max-width:72%;max-height:84%;aspect-ratio:auto;object-fit:contain;filter:drop-shadow(0 26px 20px rgba(23,40,20,.28));transition:transform .7s var(--ease)}
+.p-tra .cimg img{height:84%}
+.p-nutein .cimg img{width:74%;max-width:none}
+@media(hover:hover){.card.prod .cimg:hover img{transform:translateY(-10px) scale(1.03)}}
+.card.prod .tx{order:1;grid-row:auto;grid-column:1;padding:20px 0 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 18px;align-items:baseline}
+.card.prod h3{font:500 clamp(35px,3.5vw,52px)/1.12 var(--se);font-stretch:72%;letter-spacing:-.012em;margin:0}
+.card.prod .b-pr{display:contents}
+.card.prod .b-pr b{font-size:clamp(33px,3.2vw,46px);font-weight:500;color:var(--ink);line-height:1.12;text-align:right}
+.card.prod .b-pr span{grid-column:1/-1;font-size:19px;color:var(--soft)}
+.card.prod .deal{grid-column:1/-1;margin:0;font-size:19px;font-weight:600;color:var(--ink)}
+.card.prod .buy.mini{order:2;grid-column:1;margin:0;padding:18px 0 0;max-width:none}
+.card.prod .sum{order:3;grid-column:1;margin:18px 0 0;padding:16px 0 0;border-top:1px solid var(--line);font-size:19px;color:var(--soft)}
+.card.prod .sum b{color:var(--ink);font-weight:600}
+@media(max-width:699px){.card.prod .cimg{aspect-ratio:1/.72;border-radius:18px}.card.prod .tx{padding-top:14px}.card.prod .buy.mini{padding-top:14px}}
+.soon-line{margin-top:40px;font-size:20px}
+.b-go{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:10px}
+.step{border:1.5px solid var(--ink);border-radius:99px}.step button{background:transparent;color:var(--ink)}
+.cards.one{max-width:560px}
+/* bà con lo chuyện gì: mục lục */
+.ail{background:var(--men);color:var(--ink)}
+.ail h2{color:var(--ink)}.ail .lead{color:var(--soft)}
+.ails{display:block;margin:0;columns:1;border-top:1.5px solid var(--ink)}
+.ails li{break-inside:avoid;border-bottom:1px solid #b3c3ab}
+.ails a,.ails a.all{display:flex;min-height:66px;padding:10px 0;background:none;border-radius:0;color:var(--ink);font:500 clamp(29px,2.9vw,42px)/1.2 var(--se);font-stretch:72%;letter-spacing:-.01em;transition:padding .35s var(--ease),color .2s}
+.ails a:active{transform:none}
+.ails a.all{font:600 20px/1.3 "Hanken Grotesk",sans-serif;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1.5px}
+@media(hover:hover){.ails a:hover{padding-left:18px;color:var(--moss2)}}
+.ail-h img{width:min(58%,220px);margin-top:26px}
+@media(min-width:900px){.ail .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(40px,7vw,110px)}.ail-h{position:sticky;top:120px;align-self:start}.ail-h img{width:min(86%,400px);margin-top:44px}}
+@media(max-width:899px){.ail .wrap{position:relative}.ail-h{padding-bottom:22px}.ail-h h2{max-width:6.6em}.ail-h img{position:absolute;right:-34px;top:-24px;width:138px;margin:0}}
+/* làm sẵn từ cây lá */
+.ail+.made,.made{background:var(--ink);color:#fff}
+.made .lead{color:#dfe8da}.made .more-link{color:#fff}
+@media(min-width:900px){.made .ph{min-height:620px}}
+/* công thức */
+a.card h3{font-size:23px;font-weight:620;color:var(--ink);line-height:1.28}
+.feat a.card:first-child h3{font:500 clamp(33px,3.4vw,50px)/1.12 var(--se);font-stretch:72%;letter-spacing:-.012em}
+a.card .cimg{border-radius:12px;overflow:hidden}.feat a.card:first-child .cimg{border-radius:22px}
+a.card .cimg img{transition:transform .8s var(--ease)}
+@media(hover:hover){a.card:hover .cimg img{transform:scale(1.05)}a.card:hover h3{text-decoration-thickness:1.5px}}
+.feat{gap:14px clamp(28px,4vw,64px)}
+@media(min-width:900px){.feat a.card:not(:first-child){grid-template-columns:200px minmax(0,1fr);align-self:center}.feat a.card:not(:first-child) h3{font-size:27px}}
+.topics{margin-top:clamp(40px,5vw,72px);border-top:1.5px solid var(--ink)}
+.topics b{font-size:clamp(29px,2.6vw,36px);line-height:1.2;font-weight:500;color:var(--ink)}
+/* video */
+.paper{background:var(--men)}
+.ph,.article .cover,.vi video{border-radius:18px}
+/* hỏi Bác */
+.ask{background:var(--nghe);color:var(--ink)}
+.ask h2,.ask .lead{color:var(--ink)}
+.ask .bigtel{display:inline-block;font-size:clamp(66px,16.4vw,250px);line-height:1;color:var(--ink);margin:16px 0 30px -.03em;white-space:nowrap;letter-spacing:-.03em;font-weight:480;font-stretch:62.5%;text-decoration:none}
+.ask .btn{background:var(--ink);color:#fff}.ask .btn:hover{background:#fff;color:var(--ink)}.ask .btn.line{background:transparent;color:var(--ink)}
+/* trang trong */
+.ph-y{position:relative;overflow:hidden;background:var(--men)}
+.ph-y .wrap{position:relative;z-index:1}
+.ph-y .cod{color:var(--ink);font-weight:500;font-size:20px}
+.ph-i{position:absolute;right:max(4vw,10px);top:50%;margin-top:-12vw;width:22vw;max-width:330px}
+@media(min-width:900px){.ph-i+.wrap h1{max-width:9.5em}.ph-i{margin-top:max(-12vw,-170px)}}
+@media(max-width:899px){.ph-i{width:122px;top:8px;right:-26px;margin:0}.ph-i+.wrap h1{max-width:7.4em}}
+.ph-y+.band{padding-top:40px!important}
+.crumb,.crumb a{color:var(--soft)}
+.pd h1{font-size:clamp(42px,5vw,72px)}
+.pd .b-pr b{font-size:clamp(38px,3.6vw,52px);color:var(--ink)}
+.pg-v,.pg-t button{border-radius:14px}.pg-v{border-radius:20px}
+.pg-t button[aria-current]{border-color:var(--ink)}
+.buy label>span{border:1.5px solid var(--line);border-radius:16px}
+.buy input:checked+span{border-color:var(--ink);background:#fdf0cd;box-shadow:inset 0 0 0 1px var(--ink)}
+.buy input:checked+span small{color:var(--ink)}
+.way{border-radius:0!important;border:0!important;border-bottom:1px solid #b3c3ab!important;background:none!important;padding-inline:0!important}
+.ways{gap:0;border-top:1.5px solid var(--ink)}
+.chip{border-radius:99px;border:1.5px solid var(--ink)}
+.chip[aria-current]{background:var(--ink);color:#fff}
+.doc{border-radius:14px!important}
+.why img,.why.six article img{border-radius:14px}
+.why h3{font-size:23px}
+.why.six article:nth-child(-n+2) h3{font:500 clamp(31px,2.9vw,42px)/1.15 var(--se);font-stretch:72%}
+.steps li::before{color:var(--nghe);font-size:58px}
+.brew:not(.ask){background:var(--ink)}
+.ph-bac{background:var(--men)}
+.ph-bac h1{font-size:clamp(60px,9vw,140px);line-height:1}
+/* giỏ hàng */
+.c-top h2{font-size:34px}.c-x{border-radius:99px;border-width:1.5px;font-weight:600}
+.c-go p b{color:var(--ink);font-size:33px;font-weight:560}
+.nudge{border:1.5px dashed var(--ink);border-radius:16px;background:#fdf0cd;color:var(--ink);font-weight:600}
+.m-q button{border:1.5px solid var(--ink);border-radius:16px;color:var(--ink)}
+.cart input:not(.hp),.cart textarea{border:1.5px solid #8ea08d;border-radius:14px}
+.c-more .m{border-radius:16px}
+/* chân trang: tên Bác Học lớn, nét chữ của logo */
+footer.band{background:var(--ink)}
+footer .brand img{width:min(330px,72vw);height:auto;border:0;border-radius:0;background:none}
+footer .tel{font-size:42px}
+.totop{border-radius:99px}
+.toast{border-radius:22px;background:var(--ink)}
+.hz h1,.made h2,.brew:not(.ask) h2,footer h3,footer .tel{color:#fff}
+.ail{overflow:clip}
+@media(max-width:899px){.ail-h img{width:112px;right:-30px;top:-34px}}
+.card.prod.p-nutein .cimg{background:#f8dc9c}
+.card.prod .cimg{position:relative}
+.card.prod .cimg img,.card.prod.p-tra .cimg img,.card.prod.p-nutein .cimg img{position:absolute;inset:8%;width:84%;height:84%;max-width:none;max-height:none;object-fit:contain}
+@media(min-width:960px){.top .brand img{height:70px}}
+.phead.ph-s h1{font-size:clamp(44px,6vw,86px)}
+.paper .card.prod.p-tra .cimg{background:#fff}
+.paper a.card,.paper .goods,.paper .goods div,.paper .plist li,.paper .u-h,.paper details{border-color:#b3c3ab}
+.ph-i[src*="la-dau"]{top:-10px;margin-top:0;animation:none}
+@media(max-width:699px){.phead.ph-y{padding-block:22px 24px}.ph-y+.band{padding-top:22px!important}.ph-bac.phead{padding-top:20px}.ph-bac .ph{aspect-ratio:1/1!important}.ph-bac .ph img{object-position:50% 75%}.phead.ph-s h1{font-size:42px}.ph-y .cod{font-size:18px;max-width:none}}
+.menu-btn,.dock .btn{white-space:nowrap}
+.big .ask .bigtel{font-size:min(15vw,190px)}
+@media(max-width:420px){.big .top .in{gap:6px;padding-inline:10px}.big .cart-btn,.big .cart-btn .ct,.big .menu-btn,.big .fs-btn{font-size:16px}.big .cart-btn,.big .menu-btn{padding-inline:10px}.big .top .brand{flex:none}.big .top .brand img{height:42px;width:76px}.big .dock .btn{font-size:18px;padding-inline:14px}}
+#mua-hang .card.prod.p-tra .cimg{background:var(--men)}
+@media(max-width:420px){.big .cart-btn,.big .cart-btn .ct,.big .menu-btn{font-size:14.5px}.big .cart-btn,.big .menu-btn{padding-inline:8px}.big .fs-btn{min-width:42px;padding-inline:4px}.big .top .brand img{height:38px;width:69px}}
